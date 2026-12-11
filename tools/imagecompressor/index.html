@@ -221,10 +221,10 @@ details.more[open]{padding-bottom:14px}
 
 <div class="narrow wide tool">
 <div class="card">
-<div class="drop" id="drop"><div class="dz-icon"></div><h3>Click to choose images, or drag and drop them here</h3><p>JPG, PNG, WebP and more. You can add many files.</p></div>
-<input type="file" id="pick" accept="image/*" multiple hidden/>
+<div class="drop" id="drop"><div class="dz-icon"></div><h3>Click to choose images, or drag and drop them here</h3><p>JPG, PNG, WebP and more. You can add many files.</p><input onclick="event.stopPropagation()" type="file" id="pick" accept="image/*" multiple hidden/></div>
 <div class="sel" id="sel"><span id="selTxt"></span><button class="ghost" id="clear" type="button">Clear</button></div>
 
+<div id="opts" class="hide">
 <div class="presets" id="presets">
 <div class="pl">What do you need?</div>
 <div class="pbtns">
@@ -281,6 +281,7 @@ details.more[open]{padding-bottom:14px}
 
 </details>
 <div class="hint">Your images are compressed automatically. Change any setting and the result updates.</div>
+</div>
 <div class="status" id="status"></div>
 <div class="err" id="err"></div>
 
@@ -416,7 +417,7 @@ const schedule=ms=>{clearTimeout(timer);timer=setTimeout(run,ms)};
 
 function refreshSel(){
   const t=files.reduce((a,x)=>a+x.f.size,0);
-  $('sel').style.display=files.length?'flex':'none';
+  $('sel').style.display=files.length?'flex':'none';$('opts').classList.toggle('hide',!files.length);
   $('selTxt').textContent=files.length+' image'+(files.length===1?'':'s')+' selected · '+sz(t);
 }
 function freeResults(){results.forEach(r=>r&&URL.revokeObjectURL(r.url));results=[]}
