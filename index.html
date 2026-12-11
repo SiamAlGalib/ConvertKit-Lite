@@ -49,13 +49,33 @@ details{border-bottom:1px solid #e5e7eb;padding:10px 0}summary{cursor:pointer;fo
 footer{border-top:1px solid #e5e7eb;margin-top:40px;padding-top:20px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
 [hidden]{display:none!important}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.blog-grid{grid-template-columns:1fr}}
+
+header{background:#fff;border-top:4px solid #7c3aed;border-bottom:1px solid #e5e7eb}
+header a{color:#374151}.logo{display:flex;align-items:center;gap:10px;color:#111827}.logo img{width:36px;height:36px}.logo small{color:#7c3aed}
+h1{text-align:center;font-size:34px;line-height:1.2;margin:44px 0 8px;letter-spacing:-.5px}
+.sub{text-align:center;color:#6b7280;margin:0 0 22px}
+#q{display:block;max-width:620px;margin:0 auto;border:2px solid #7c3aed;border-radius:40px;padding:14px 24px}
+#none{text-align:center}
+h2{margin-top:40px}
+.grid{grid-template-columns:repeat(3,1fr)}
+.grid a{--c:#7c3aed;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;color:#111827;font-weight:600;border:1px solid #e5e7eb;border-radius:14px}
+.grid a:before{content:"\2605";flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:11px;background:var(--c);color:#fff;font-size:11px;font-weight:800}
+.grid a:hover{background:#fff;color:#111827;border-color:var(--c);box-shadow:0 6px 16px rgba(17,24,39,.1)}
+#pdf .grid a{--c:#dc2626}#pdf .grid a:before{content:"PDF"}
+#image .grid a{--c:#047857}#image .grid a:before{content:"IMG"}
+#documents .grid a{--c:#1d4ed8}#documents .grid a:before{content:"DOC"}
+#media .grid a{--c:#c2410c}#media .grid a:before{content:"A/V"}
+#other .grid a{--c:#4b5563}#other .grid a:before{content:"+";font-size:22px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}h1{font-size:27px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="/">ConvertKit Lite<small>by SAG</small></a>
+<header><div class="bar"><a class="logo" href="/"><img src="/logo-112.webp" alt="" width="36" height="36">ConvertKit Lite<small>by SAG</small></a>
 <nav><a href="#pdf">PDF</a><a href="#image">Image</a><a href="#documents">Documents</a><a href="#media">Audio &amp; Video</a><a href="blog/">Blog</a></nav></div></header>
 <main>
 <h1>Free Online File Converter &amp; PDF Tools</h1>
+<p class="sub">Free to use. No sign-up needed.</p>
 <input id="q" type="search" placeholder="Search Tool" aria-label="Search tool">
 <p id="none" hidden>No tools match your search.</p>
 <section class="group" id="popular"><h2>Most Used Tools</h2><div class="grid"><a href="tools/mergepdf/">Merge PDF</a><a href="tools/compresspdf/">Compress PDF</a><a href="tools/pdftoword/">PDF to Word</a><a href="tools/splitpdf/">Split PDF</a><a href="tools/wordtopdf/">Word to PDF</a><a href="tools/jpgtopdf/">JPG to PDF</a><a href="tools/heictojpg/">HEIC to JPG</a><a href="tools/mp4tomp3/">MP4 to MP3</a></div></section>
