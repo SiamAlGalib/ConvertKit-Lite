@@ -1,0 +1,52 @@
+/* ConvertKit Lite shared tool UI. Generated from tools/jpgtopng. */
+.tu{--panel:#e9f1fc;--panel-2:#edf4fd;--border:#bed4ef;--border-hover:#4b9cff;--text:#0b1732;--text-dim:#2c558d;--text-faint:#6f8fbd;--accent-blue:#2d82ff;--success:#22c55e;--radius:16px}
+.tu .card{background:linear-gradient(145deg,#e9f1fc,#eef4fd);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.tu label, .tu .lbl{display:block;font-size:12.5px;color:var(--text-dim);margin-bottom:8px;font-weight:600}
+.tu select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #bed4ef;background:#edf4fd;color:#1f1f1f;font:inherit;font-size:14px;color-scheme:dark}
+.tu select:focus{outline:none;border-color:var(--border-hover)}
+.tu .drop{position:relative;display:block;text-align:center;border:2px dashed #bfd5ed;border-radius:14px;background:var(--panel-2);padding:34px 16px;cursor:pointer;transition:.2s;margin-bottom:0}
+.tu .drop:hover, .tu .drop.over, .tu .drop:focus-within{border-color:var(--border-hover);background:#ebf3fc}
+.tu .drop .d-icon{font-size:30px;margin-bottom:8px}
+.tu .drop strong{display:block;font-size:15px;color:var(--text);margin-bottom:4px}
+.tu .drop span{font-size:12px;color:var(--text-faint);font-weight:400}
+.tu .drop input{position:absolute;opacity:0;width:1px;height:1px}
+.tu .file{display:none;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;border:1px solid #bed4ef;border-radius:10px;background:var(--panel-2);padding:12px 14px;font-size:13px}
+.tu .file b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tu .file span{color:var(--text-dim);white-space:nowrap}
+.tu .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tu .list{display:grid;gap:10px;margin-top:16px}
+.tu .row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;border:1px solid #bed4ef;border-radius:12px;background:var(--panel-2);padding:10px 12px}
+.tu .row .th{display:grid;place-items:center;font-size:24px;width:52px;height:52px;border-radius:8px;background:#f0f5fd center/cover no-repeat}
+.tu .row .nm{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tu .row .sz{font-size:12px;color:var(--text-dim);margin-top:3px}
+.tu .row .sz .save{color:var(--success);font-weight:700}
+.tu .row .ac{display:flex;gap:6px}
+.tu .row .ac button, .tu .row .ac a{padding:8px 12px;font-size:12px;font-weight:700;border-radius:8px;border:1px solid #bed4ef;color:var(--text-dim);background:transparent;cursor:pointer}
+.tu .row .ac button:hover, .tu .row .ac a:hover{border-color:var(--border-hover);color:#1f1f1f}
+.tu .row .ac a.dl{background:linear-gradient(135deg,#2d82ff,#7c3ff0);border:0;color:#fff}
+.tu input[type=range]{width:100%;accent-color:#7c3ff0;margin-top:6px}
+.tu .qv{color:#205595;font-weight:700}
+.tu .count{font-size:12px;color:var(--text-dim);margin-top:14px;display:none}
+.tu .hint{font-size:11.5px;color:var(--text-faint);margin-top:8px;line-height:1.5}
+.tu .btns{display:flex;gap:12px;margin-top:22px}
+.tu button{border:0;border-radius:10px;color:#1f1f1f;font:inherit;font-weight:700;padding:12px 26px;cursor:pointer;transition:filter .2s,transform .1s}
+.tu button:hover{filter:brightness(1.1)}
+.tu button:active{transform:scale(.99)}
+.tu button:disabled{opacity:.5;cursor:not-allowed}
+.tu .primary{background:linear-gradient(135deg,#2d82ff,#7c3ff0);box-shadow:0 8px 25px rgba(66,67,255,.2)}
+.tu .btns .primary{flex:1;padding:15px;font-size:15px;border-radius:12px}
+.tu .ghost{background:transparent;border:1px solid #bed4ef;color:var(--text-dim)}
+.tu .ghost:hover{border-color:var(--border-hover);color:var(--text)}
+.tu .err{color:#76192a;font-size:13px;margin-top:14px;min-height:18px}
+.tu #progress{display:none;margin-top:16px}
+.tu .bar{height:8px;border-radius:99px;background:#edf4fd;border:1px solid #bed4ef;overflow:hidden}
+.tu .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e8bff,#ad5bff);transition:width .15s}
+.tu #ptext{font-size:12px;color:var(--text-dim);margin-top:8px;text-align:center}
+.tu #result{display:none;margin-top:16px;text-align:center;border:1px solid #bfd5ed;border-radius:14px;background:var(--panel-2);padding:22px}
+.tu #result h3{font-size:16px;margin-bottom:6px}
+.tu #result p{font-size:13px;color:var(--text-dim);margin-bottom:14px}
+
+.tu{color:var(--text,#1f1f1f)}
+.tu input[type=color]{width:100%;height:44px;padding:4px;border-radius:10px;border:1px solid #bed4ef;background:#edf4fd;cursor:pointer}
+.tu .opts .wide{grid-column:1/-1}
+@media(max-width:600px){.tu .opts{grid-template-columns:1fr}}
