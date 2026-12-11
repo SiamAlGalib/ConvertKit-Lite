@@ -185,6 +185,16 @@ html body main.ck-has-side>.ck-side .ck-ad-l{display:block;font:11px/1 Inter,sys
 #ckFxHint{font-size:13px;color:#4b5563}
 #ckFxBrush{font-size:13px;color:#4b5563}
 </style>
+<style id="ck-fix-css2">html body main .ck-fixrow button.ck-fx{border:2px solid #cbd5e1!important;background:#fff!important;color:#111827!important}html body main .ck-fixrow button.ck-fx.on{background:#7c3aed!important;border-color:#5b21b6!important;color:#fff!important}html body main #after{touch-action:none}</style>
+<style id="ck-fix-load">
+.ck-load{position:absolute;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);border-radius:12px;cursor:progress}
+.ck-spin{width:42px;height:42px;border-radius:50%;border:4px solid #ddd6fe;border-top-color:#7c3aed;animation:ckspin .8s linear infinite}
+@keyframes ckspin{to{transform:rotate(360deg)}}
+.ck-ltxt{font:700 14px Inter,system-ui,sans-serif;color:#111827;text-align:center;padding:0 8px}
+.ck-lbar{width:60%;max-width:220px;height:6px;border-radius:99px;background:#e5e7eb;overflow:hidden}
+.ck-lbar i{display:block;height:100%;width:40%;background:#7c3aed;border-radius:99px;animation:cklb 1.1s ease-in-out infinite}
+@keyframes cklb{0%{margin-left:-40%}100%{margin-left:100%}}
+</style>
 </head>
 <body>
 <header class="ck-hdr"><div class="ck-hwrap"><a class="ck-hlogo" href="/"><img src="/logo-112.webp" alt="ConvertKit Lite logo" width="44" height="44"><span class="ck-htext"><b>ConvertKit Lite</b><small>by SAG</small></span></a><div class="ck-search"><input id="ckq" type="search" placeholder="Search tools..." autocomplete="off" aria-label="Search tools"><div id="ckr" class="ck-res"></div></div><nav class="ck-hnav"><a href="/">Home</a><div class="ck-dd"><a class="ck-dl" href="/#pdf">PDF<span class="ck-car">&#9662;</span></a><div class="ck-dd-menu ck-two"><div class="ck-dd-box"><div class="ck-dd-h">PDF TOOLS</div><a href="/tools/pdftoword/">PDF to Word</a><a href="/tools/wordtopdf/">Word to PDF</a><a href="/tools/pdftoexcel/">PDF to Excel</a><a href="/tools/exceltopdf/">Excel to PDF</a><a href="/tools/pdftopowerpoint/">PDF to PowerPoint</a><a href="/tools/powerpointtopdf/">PowerPoint to PDF</a><a href="/tools/mergepdf/">Merge PDF</a><a href="/tools/splitpdf/">Split PDF</a><a href="/tools/compresspdf/">Compress PDF</a><a href="/tools/jpgtopdf/">JPG to PDF</a><a href="/tools/pdftojpg/">PDF to JPG</a><a href="/tools/editpdf/">Edit or Create PDF</a></div></div></div><div class="ck-dd"><a class="ck-dl" href="/#image">Image<span class="ck-car">&#9662;</span></a><div class="ck-dd-menu"><div class="ck-dd-box"><div class="ck-dd-h">IMAGE TOOLS</div><a href="/tools/jpgtopng/">JPG to PNG</a><a href="/tools/pngtojpg/">PNG to JPG</a><a href="/tools/jpgtowebp/">JPG to WebP</a><a href="/tools/webptojpg/">WebP to JPG</a><a href="/tools/heictojpg/">HEIC to JPG</a><a href="/tools/imageconverter/">Image Converter</a><a href="/tools/imagecompressor/">Image Compressor &amp; Resizer</a><a href="/tools/removebg/">Remove Background</a></div></div></div><div class="ck-dd"><a class="ck-dl" href="/#documents">Documents<span class="ck-car">&#9662;</span></a><div class="ck-dd-menu ck-two"><div class="ck-dd-box"><div class="ck-dd-h">DOCUMENTS AND DATA</div><a href="/tools/docxtotxt/">DOCX to TXT</a><a href="/tools/txttopdf/">TXT to PDF</a><a href="/tools/pdftotxt/">PDF to TXT</a><a href="/tools/docxtohtml/">DOCX to HTML</a><a href="/tools/rtftopdf/">RTF to PDF</a><a href="/tools/xlsxtocsv/">XLSX to CSV</a><a href="/tools/csvtoxlsx/">CSV to XLSX</a><a href="/tools/xlsxtopdf/">XLSX to PDF</a><a href="/tools/pptxtopdf/">PPTX to PDF</a><a href="/tools/pdftopptx/">PDF to PPTX</a><a href="/tools/jsontoexcel/">JSON to Excel</a><a href="/tools/imagetoexcel/">Image to Excel</a></div></div></div><div class="ck-dd ck-r"><a class="ck-dl" href="/#media">Audio &amp; Video<span class="ck-car">&#9662;</span></a><div class="ck-dd-menu"><div class="ck-dd-box"><div class="ck-dd-h">AUDIO AND VIDEO</div><a href="/tools/mp4tomp3/">MP4 to MP3</a><a href="/tools/mp3towav/">MP3 to WAV</a><a href="/tools/movtomp4/">MOV to MP4</a><a href="/tools/mp4togif/">MP4 to GIF</a><a href="/tools/giftomp4/">GIF to MP4</a></div></div></div><div class="ck-dd ck-r"><a class="ck-dl" href="/#other">Other<span class="ck-car">&#9662;</span></a><div class="ck-dd-menu"><div class="ck-dd-box"><div class="ck-dd-h">OTHER TOOLS</div><a href="/tools/agecalculator/">Age Calculator</a><a href="/tools/bmicalculator/">BMI Calculator</a><a href="/tools/faceage/">Face Age Estimator</a><a href="/tools/zipextractor/">ZIP / RAR Extractor</a><a href="/tools/qrcodegenerator/">QR Code Generator</a></div></div></div><a href="/tools/">All Tools</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></div></header>
@@ -558,6 +568,19 @@ sync();
 (function(){
 var c=$('after'),ed=null,orig=null,origFor=null,edSrc=null,undo=[],mode=null,drag=null,busy=false,hov=null;
 var HINTS={recheck:'Drag a box around the problem area. The AI looks at it again, zoomed in.',restore:'Paint over parts that were wrongly removed.',erase:'Paint over leftover background to remove it.'};
+var ldT=null,ldEl=null;
+function ckLoad(on){
+  var f=c.parentNode;
+  if(!on){clearInterval(ldT);ldT=null;if(ldEl&&ldEl.parentNode)ldEl.parentNode.removeChild(ldEl);ldEl=null;return}
+  if(ldEl)return;
+  f.style.position='relative';
+  ldEl=document.createElement('div');ldEl.className='ck-load';
+  ldEl.style.cssText='left:'+c.offsetLeft+'px;top:'+c.offsetTop+'px;width:'+c.offsetWidth+'px;height:'+c.offsetHeight+'px';
+  ldEl.innerHTML='<div class="ck-spin"></div><div class="ck-ltxt">Re-checking this area... <span>0</span>s</div><div class="ck-lbar"><i></i></div>';
+  f.appendChild(ldEl);
+  var t0=Date.now(),sp=ldEl.querySelector('span');
+  ldT=setInterval(function(){sp.textContent=Math.round((Date.now()-t0)/1000)},500);
+}
 function hint(t){$('ckFxHint').textContent=t||''}
 function upd(){$('ckFxUndo').classList.toggle('off',!undo.length)}
 function rebuild(){
@@ -576,7 +599,7 @@ function ensure(){
   if(c.width!==ed.width||c.height!==ed.height)draw();
   return true;
 }
-function pos(e){var r=c.getBoundingClientRect(),k=c.width/r.width;return{x:(e.clientX-r.left)*k,y:(e.clientY-r.top)*k,k:k}}
+function pos(e){var r=c.getBoundingClientRect(),s=Math.min(r.width/c.width,r.height/c.height),ox=(r.width-c.width*s)/2,oy=(r.height-c.height*s)/2,x=(e.clientX-r.left-ox)/s,y=(e.clientY-r.top-oy)/s;return{x:Math.max(0,Math.min(c.width,x)),y:Math.max(0,Math.min(c.height,y)),k:1/s}}
 function paint(){
   var x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
   if(bg!=='transparent'){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height)}
@@ -614,7 +637,7 @@ async function recheck(d){
   var bw=bx2-bx,bh=by2-by;
   if(bw<10||bh<10){hint('Box too small. Drag a bigger box around the problem.');paint();return}
   if(!sess){hint('The AI is not loaded, so re-check is unavailable. Use the brushes.');paint();return}
-  busy=true;hint('Re-checking this area...');
+  busy=true;hint('Re-checking this area...');ckLoad(true);
   try{
     var prev=cutout,k=srcImg.naturalWidth/W,kh=srcImg.naturalHeight/H;
     var pad=Math.round(Math.max(bw,bh)*.5);
@@ -639,9 +662,9 @@ async function recheck(d){
     }
     ex.putImageData(eD,bx,by);
     await commit(prev);
-    hint('Done. Not right? Press Undo, or use the brushes.');
+    ckLoad(false);hint('Done. Not right? Press Undo, or use the brushes.');
   }catch(err){
-    console.error(err);hint('Re-check failed: '+((err&&err.message)||err));
+    console.error(err);ckLoad(false);hint('Re-check failed: '+((err&&err.message)||err));
     if(edSrc===cutout){rebuild()}paint();
   }finally{busy=false}
 }
