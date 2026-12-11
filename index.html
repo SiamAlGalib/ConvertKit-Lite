@@ -22,465 +22,51 @@
 <meta name="description" content="Free online file converter with 42 tools: merge, split and compress PDF, PDF to Word, HEIC to JPG, MP4 to MP3, remove backgrounds and more. No sign-up."/>
 <link rel="canonical" href="https://www.convertkitlite.site/"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin>
-<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Dancing Script';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/dancing-script-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-
-
-<style>
-
-:root{--bg:#020c1e;--panel:#071a35;--panel2:#0a2142;--border:#174b88;--muted:#9bb8e0;--white:#f2f6ff;--blue:#2c83ff;--purple:#a35cff;}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#020a19;color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
-
-/* faint tech grid, fades toward the edges */
-body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(80,140,255,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(80,140,255,.07) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 20%,transparent 75%);
-  mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 20%,transparent 75%)}
-
-/* drifting aurora glow */
-body:after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(600px 420px at 85% 8%,rgba(44,131,255,.38),transparent 70%),
-    radial-gradient(520px 420px at 8% 22%,rgba(163,92,255,.28),transparent 70%),
-    radial-gradient(700px 500px at 62% 100%,rgba(0,200,255,.14),transparent 70%),
-    linear-gradient(135deg,#020a19 0%,#03132b 60%,#061a39 100%);
-  animation:bgDrift 22s ease-in-out infinite alternate}
-@keyframes bgDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,2%,0) scale(1.06)}}
-@media(prefers-reduced-motion:reduce){body:after{animation:none}}
-
-a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(1180px,calc(100% - 48px));margin:auto}
-header{height:72px;border-bottom:1px solid #12345d;background:rgba(2,12,30,.92);backdrop-filter:blur(15px);position:relative;z-index:20}
-.navbar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:800;letter-spacing:-.8px;white-space:nowrap}
-.brand img{width:34px;height:34px;object-fit:contain}.brand .lite{color:#a46bff}
-.brand-text{position:relative;display:flex;flex-direction:column;line-height:1}
-.brand .by{position:absolute;right:-6px;top:calc(100% - 3px);font-family:'Dancing Script','Segoe Script',cursive;font-size:21px;font-weight:700;letter-spacing:0;text-transform:none;line-height:1;white-space:nowrap;color:#3ee7ff;text-shadow:0 0 10px rgba(62,231,255,.45)}
-.brand .by:after{content:"";display:block;height:5px;margin:2px 0 0 22%;border-bottom:2px solid currentColor;border-radius:0 0 60% 40%/0 0 100% 100%;transform:rotate(-3deg);opacity:.85}
-nav{display:flex;align-items:center;gap:32px;font-size:13px;color:#c4d6f4}nav a{padding:27px 0 23px;border-bottom:2px solid transparent}nav a.active{color:white;border-color:#7257ff}
-.nav-actions{display:flex;align-items:center;gap:25px}
-.theme{width:40px;height:40px;border-radius:50%;border:1px solid #2b5d97;background:rgba(20,60,120,.35);color:#9ebef0;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s,background .2s,border-color .2s}
-.theme:hover{transform:rotate(15deg) scale(1.06);border-color:#4b9cff}
-.theme .i-moon{display:none}
-html[data-theme="light"] .theme .i-sun{display:none}
-html[data-theme="light"] .theme .i-moon{display:block}
-.primary{border:0;border-radius:9px;color:white;font-weight:700;padding:11px 27px;background:linear-gradient(100deg,#2d82ff,#7c3ff0);box-shadow:0 8px 25px rgba(66,67,255,.2);cursor:pointer}
-.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:58px;align-items:center;padding:43px 0 35px}
-.kicker{display:inline-flex;gap:12px;border:1px solid #2b5d97;border-radius:20px;padding:5px 14px;color:#d6e6ff;font-size:12px}
-h1{font-size:43px;line-height:1.12;letter-spacing:-1.8px;margin:16px 0 13px}h1 .gradient{background:linear-gradient(90deg,#2e8bff,#ad5bff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-copy p{max-width:570px;color:#c4d6ef;font-size:15px;line-height:1.65;margin:0}
-.checks{display:flex;flex-wrap:wrap;gap:25px;margin-top:22px;color:#dce9ff;font-size:12px}.checks span{display:flex;align-items:center;gap:10px}.checks i{font-style:normal;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#2d70f2;color:white;font-weight:800}
-/* Decorative conversion preview — no upload interaction */
-.upload{position:relative;min-height:300px;border:0;border-radius:20px;background:transparent;overflow:visible;box-shadow:none}
-.dropzone{position:relative;min-height:300px;border:0;border-radius:18px;display:block;padding:0;background:radial-gradient(circle at 50% 48%,rgba(74,41,132,.20),transparent 37%),radial-gradient(circle at 50% 50%,rgba(0,126,255,.08),transparent 56%);overflow:hidden}
-.dropzone:before,.dropzone:after{content:"";position:absolute;left:50%;top:53%;border:1px solid rgba(124,39,155,.22);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.dropzone:before{width:260px;height:260px;box-shadow:0 0 55px rgba(169,38,255,.08)}
-.dropzone:after{width:390px;height:390px;border-color:rgba(255,48,111,.12)}
-.converter-rings{position:absolute;inset:0;pointer-events:none}
-.converter-rings span{position:absolute;left:50%;top:53%;border:1px solid rgba(114,50,173,.25);border-radius:50%;transform:translate(-50%,-50%);animation:ringPulse 4s ease-in-out infinite}
-.converter-rings span:nth-child(1){width:175px;height:175px}
-.converter-rings span:nth-child(2){width:285px;height:285px;animation-delay:.7s}
-.converter-rings span:nth-child(3){width:400px;height:400px;animation-delay:1.4s}
-.converter-particles{position:absolute;inset:0;pointer-events:none}
-.converter-particles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#28dfff;box-shadow:0 0 10px #28dfff;animation:particleFloat 3.8s ease-in-out infinite}
-.converter-particles i:nth-child(1){left:16%;top:46%}.converter-particles i:nth-child(2){left:24%;top:20%;background:#b85cff;box-shadow:0 0 10px #b85cff;animation-delay:.6s}.converter-particles i:nth-child(3){left:50%;top:16%;animation-delay:1.2s}.converter-particles i:nth-child(4){right:16%;top:43%;animation-delay:1.8s}.converter-particles i:nth-child(5){right:27%;top:20%;background:#d25cff;box-shadow:0 0 10px #d25cff;animation-delay:2.3s}.converter-particles i:nth-child(6){left:34%;bottom:15%;animation-delay:2.8s}
-.converter-stage{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;gap:78px;padding-top:25px}
-.format-card{position:relative;width:194px;height:228px;border:1px solid var(--card-accent,#ff3976);border-radius:22px;background:linear-gradient(145deg,rgba(13,17,37,.94),rgba(6,9,23,.96));box-shadow:0 0 28px rgba(255,37,113,.13),inset 0 0 25px rgba(255,255,255,.025);display:flex;flex-direction:column;align-items:center;padding-top:19px;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
-.format-card.output{--card-accent:#c13cff;box-shadow:0 0 28px rgba(193,60,255,.13),inset 0 0 25px rgba(255,255,255,.025)}
-.format-inner{width:166px;height:198px;border:1px solid rgba(105,126,177,.22);border-radius:15px;display:flex;flex-direction:column;align-items:center;padding-top:8px;position:relative}
-.format-icon-wrap{width:78px;height:78px;border:1px solid #16bfff;border-radius:19px;display:grid;place-items:center;margin-bottom:9px;box-shadow:0 0 16px rgba(0,194,255,.12),inset 0 0 12px rgba(0,194,255,.05)}
-.output .format-icon-wrap{border-color:#e04cff;box-shadow:0 0 16px rgba(224,76,255,.12),inset 0 0 12px rgba(224,76,255,.05)}
-.format-icon-wrap svg{width:37px;height:37px;color:#24d4ff}.output .format-icon-wrap svg{color:#ef65ff}
-.format-label{font-size:11px;letter-spacing:3px;color:#87c9ed;font-weight:800;margin-bottom:11px}.output .format-label{color:#cfa5f3}
-.format-name{font-size:25px;line-height:1;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.16)}
-.format-ready{margin-top:13px;font-size:9px;letter-spacing:1px;color:#ff6b9a;font-weight:800}.format-ready:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff3976;box-shadow:0 0 8px #ff3976;margin-right:7px}
-.format-tab{position:absolute;bottom:-1px;width:42px;height:18px;border-radius:20px 20px 0 0;border:1px solid #1668a4;border-bottom:0;background:#081b38}
-.converter-core{position:absolute;left:50%;top:91px;transform:translateX(-50%);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;z-index:5}
-.converter-core:before,.converter-core:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,56,139,.35);inset:0;animation:corePulse 2.2s ease-in-out infinite}
-.converter-core:after{inset:8px;border-color:rgba(41,206,255,.5);animation-delay:.3s}
-.core-button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#28346f,#111538 65%,#0b0d20);border:1px solid #ff3b96;box-shadow:0 0 18px rgba(255,44,143,.5),inset 0 0 15px rgba(36,212,255,.12);position:relative;z-index:2;color:#fff;font-size:29px;line-height:1}
-.core-button span{display:block;transform:translateY(-1px)}
-.convert-label{position:absolute;top:83px;left:50%;transform:translateX(-50%);z-index:6;margin-top:68px;font-size:9px;letter-spacing:3px;color:#bcd7f2;font-weight:800;white-space:nowrap;text-shadow:0 0 10px rgba(50,190,255,.25)}
-.convert-line{position:absolute;top:132px;height:1px;left:calc(50% - 205px);right:calc(50% - 205px);background:linear-gradient(90deg,transparent,#ff3976 18%,#ca42ff 50%,#ff3976 82%,transparent);opacity:.7;box-shadow:0 0 9px rgba(255,50,155,.6)}
-.convert-line:after{content:"";position:absolute;left:0;top:-2px;width:6px;height:6px;border-radius:50%;background:#3ee7ff;box-shadow:0 0 12px #3ee7ff;animation:travelDot 2.1s linear infinite}
-@keyframes ringPulse{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.98)}50%{opacity:.55;transform:translate(-50%,-50%) scale(1.03)}}
-@keyframes corePulse{0%,100%{transform:scale(.95);opacity:.55}50%{transform:scale(1.08);opacity:1}}
-@keyframes travelDot{from{left:0}to{left:100%}}
-@keyframes particleFloat{0%,100%{transform:translate(0,0);opacity:.45}50%{transform:translate(8px,-13px);opacity:1}}
-@media(max-width:950px){.converter-stage{gap:55px}.format-card{width:180px}.convert-line{left:calc(50% - 190px);right:calc(50% - 190px)}}
-@media(max-width:560px){.upload,.dropzone{min-height:520px}.converter-stage{gap:14px;padding-top:35px}.format-card{width:142px;height:210px}.format-inner{width:122px;height:180px}.format-icon-wrap{width:62px;height:62px}.format-icon-wrap svg{width:30px;height:30px}.format-name{font-size:20px}.converter-core{top:240px}.convert-label{top:232px}.convert-line{top:278px;left:18%;right:18%}.dropzone:after{width:330px;height:330px}}
-.categories{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin:0 0 24px}
-.category{border:1px solid #194b87;border-radius:10px;background:linear-gradient(145deg,#0a2245,#071932);color:#d8e6ff;padding:12px 5px;cursor:pointer;text-align:center;transition:.2s}
-.category:hover,.category.active{border-color:#2d8cff;box-shadow:0 0 23px rgba(41,113,255,.25);background:linear-gradient(145deg,#102d59,#091d3b)}
-.category .cat-icon{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 9px;border-radius:10px;font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.20),0 6px 16px rgba(0,0,0,.22);transition:transform .2s ease,filter .2s ease}
-.category:hover .cat-icon{transform:scale(1.08);filter:brightness(1.1)}
-.category:nth-child(1) .cat-icon{background:linear-gradient(135deg,#5264ff,#8b5cf6)}
-.category:nth-child(2) .cat-icon{background:linear-gradient(135deg,#10cdb9,#38e6c8)}
-.category:nth-child(3) .cat-icon{background:linear-gradient(135deg,#ff3976,#ff4fa0)}
-.category:nth-child(4) .cat-icon{background:linear-gradient(135deg,#8b3ff2,#c34dff)}
-.category:nth-child(5) .cat-icon{background:linear-gradient(135deg,#287cff,#24b7ff)}
-.category:nth-child(6) .cat-icon{background:linear-gradient(135deg,#ff8a24,#ffc044)}
-.category:nth-child(7) .cat-icon{background:linear-gradient(135deg,#00b8c8,#36dfca)}
-.category b{font-size:13px}
-.phase{border:1px solid #123f75;border-radius:14px;background:linear-gradient(145deg,#061b38,#06152d);padding:14px 10px 10px;margin:18px 0 24px}
-.phase-header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:0 5px 14px}
-.phase-title{display:flex;align-items:center;gap:15px}.phase-badge{border-radius:18px;background:linear-gradient(90deg,#426dff,#6045f0);padding:8px 14px;font-size:12px;font-weight:800;white-space:nowrap;color:#fff}
-.phase-title h2{font-size:15px;margin:0;font-weight:700}.phase-title h2 span{font-size:12px;color:#b6c9e8;font-weight:400}.phase-title p{font-size:11px;color:#9bb7df;margin:7px 0 0}
-.tool-count{font-size:11px;color:#7ce0e5;border:1px solid #126a76;border-radius:18px;padding:8px 12px;white-space:nowrap}
-.tools-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.tool-card{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid #194a84;border-radius:11px;background:linear-gradient(145deg,#0b254a,#071a35);color:white;text-align:left;padding:10px;cursor:pointer;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
-.tool-card:hover{transform:translateY(-3px);border-color:#4b9cff;background:linear-gradient(145deg,#10315d,#0a2142);box-shadow:0 8px 25px rgba(30,120,255,.15),0 0 15px rgba(50,120,255,.08)}
-.tool-icon{position:relative;flex:0 0 38px;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.20),0 5px 15px rgba(0,0,0,.25);transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
-.tool-card:hover .tool-icon{transform:scale(1.08);filter:brightness(1.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 7px 18px rgba(0,0,0,.3)}
-.tool-icon svg{width:21px;height:21px;display:block;color:#fff;position:relative;z-index:2}
-.tool-text{min-width:0;flex:1}
-.tool-text strong{display:block;font-size:11px;font-weight:700;color:#f5f8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tool-text small{display:block;color:#9bb6df;font-size:9px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arrow{font-size:17px;color:#b7d0f3;transition:transform .2s ease,color .2s ease}
-.tool-card:hover .arrow{transform:translateX(3px);color:#66a9ff}
-/* Individual colorful tool icon palette */
-.tools-grid .tool-card:nth-child(5n+1) .tool-icon{background:linear-gradient(135deg,#ff3976,#ff4fa0)}
-.tools-grid .tool-card:nth-child(5n+2) .tool-icon{background:linear-gradient(135deg,#ff8a24,#ffc044)}
-.tools-grid .tool-card:nth-child(5n+3) .tool-icon{background:linear-gradient(135deg,#c33cff,#ff4fa0)}
-.tools-grid .tool-card:nth-child(5n+4) .tool-icon{background:linear-gradient(135deg,#10cdb9,#38e6c8)}
-.tools-grid .tool-card:nth-child(5n) .tool-icon{background:linear-gradient(135deg,#287cff,#24b7ff)}
-.features{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #164d8b;border-radius:13px;background:#061a36;padding:19px 10px;margin:20px 0 32px}
-.feature{display:flex;align-items:center;gap:13px;padding:0 20px;border-right:1px solid #173e6c}.feature:last-child{border:0}.feature-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#10347a;color:#5d9cff;font-size:23px;flex:0 0 auto}.feature b{display:block;font-size:11px}.feature small{display:block;color:#9db7dd;font-size:9px;margin-top:6px}
-footer{border-top:1px solid #12345d;padding:24px 0 30px;display:flex;align-items:center;justify-content:space-between;color:#9db7dd;font-size:11px}footer .brand{font-size:16px}footer .brand img{width:29px;height:29px}footer .brand .by{font-size:15px;right:-4px;top:calc(100% - 2px)}footer .brand{margin-bottom:6px}footer nav{gap:28px}footer nav a{border:0;padding:0;font-size:11px}
-.toast{position:fixed;bottom:22px;right:22px;background:#102c54;border:1px solid #347cff;border-radius:10px;padding:13px 18px;color:white;display:none;z-index:50;box-shadow:0 10px 35px #0005}
-@media(max-width:950px){.hero{grid-template-columns:1fr;gap:30px}.tools-grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(4,1fr)}.features{grid-template-columns:repeat(2,1fr);gap:20px}.feature:nth-child(2){border:0}nav{display:none}}
-@media(max-width:560px){.container{width:calc(100% - 24px)}h1{font-size:34px}.categories{grid-template-columns:repeat(2,1fr)}.tools-grid{grid-template-columns:1fr}.phase-header{align-items:flex-start}.phase-title{align-items:flex-start;flex-direction:column;gap:8px}.features{grid-template-columns:1fr}.feature{border:0}footer{flex-direction:column;gap:18px;text-align:center}}
-
-/* ===== Light mode ===== */
-html[data-theme="light"]{color-scheme:light}
-html[data-theme="light"] body{color:#0d1b33;background:#f4f8ff}
-html[data-theme="light"] body:before{background-image:linear-gradient(rgba(60,110,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(60,110,220,.08) 1px,transparent 1px)}
-html[data-theme="light"] body:after{background:
-    radial-gradient(600px 420px at 85% 8%,rgba(90,150,255,.35),transparent 70%),
-    radial-gradient(520px 420px at 8% 22%,rgba(170,120,255,.25),transparent 70%),
-    radial-gradient(700px 500px at 62% 100%,rgba(60,200,230,.18),transparent 70%),
-    linear-gradient(135deg,#f7faff 0%,#eaf1fe 60%,#e2ebfc 100%)}
-html[data-theme="light"] header{background:rgba(255,255,255,.88);border-color:#d6e2f5}
-html[data-theme="light"] nav{color:#3c5478}
-html[data-theme="light"] nav a.active{color:#0d1b33}
-html[data-theme="light"] .theme{background:#fff;border-color:#c5d5ee;color:#c47a00}
-html[data-theme="light"] .brand .by{color:#0a8fb0;text-shadow:none}
-html[data-theme="light"] .kicker{border-color:#b9cdee;color:#2b4a7a}
-html[data-theme="light"] .hero-copy p{color:#41587d}
-html[data-theme="light"] .checks{color:#2b4a7a}
-html[data-theme="light"] .category{background:#fff;border-color:#cfdcf1;color:#23406b}
-html[data-theme="light"] .category:hover,html[data-theme="light"] .category.active{background:#eef4ff;border-color:#2d8cff;box-shadow:0 6px 20px rgba(41,113,255,.15)}
-html[data-theme="light"] .phase{background:#fff;border-color:#cfdcf1}
-html[data-theme="light"] .phase-title h2 span,html[data-theme="light"] .phase-title p{color:#5b6f92}
-html[data-theme="light"] .tool-count{color:#0a7f8a;border-color:#9fd8dd}
-html[data-theme="light"] .tool-card{background:#f5f8ff;border-color:#d3e0f4;color:#0d1b33}
-html[data-theme="light"] .tool-card:hover{background:#fff;border-color:#4b9cff;box-shadow:0 8px 22px rgba(30,120,255,.14)}
-html[data-theme="light"] .tool-text strong{color:#0d1b33}
-html[data-theme="light"] .tool-text small{color:#5b6f92}
-html[data-theme="light"] .arrow{color:#5b7fb5}
-html[data-theme="light"] .features{background:#fff;border-color:#cfdcf1}
-html[data-theme="light"] .feature{border-color:#e0e9f7}
-html[data-theme="light"] .feature-icon{background:#e3ecff;color:#2c6fe0}
-html[data-theme="light"] .feature small{color:#5b6f92}
-html[data-theme="light"] footer{border-color:#d6e2f5;color:#5b6f92}
-html[data-theme="light"] .format-card{background:linear-gradient(145deg,#fff,#f1f5fe);box-shadow:0 10px 30px rgba(60,80,160,.12)}
-html[data-theme="light"] .format-inner{border-color:#d6e2f5}
-html[data-theme="light"] .format-name{color:#0d1b33;text-shadow:none}
-html[data-theme="light"] .format-label{color:#4a86b5}
-html[data-theme="light"] .output .format-label{color:#9a55d0}
-html[data-theme="light"] .format-tab{background:#e8effb;border-color:#b9cdee}
-html[data-theme="light"] .convert-label{color:#3c5478;text-shadow:none}
-html[data-theme="light"] .toast{background:#fff;color:#0d1b33;border-color:#347cff}
-footer{flex-wrap:wrap}.foot-links{order:3;flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;margin-top:22px;padding-top:20px;border-top:1px solid #12345d;font-size:12px}.foot-links a{color:#9db7dd;transition:color .2s}.foot-links a:hover{color:#66a9ff}html[data-theme="light"] .foot-links{border-color:#d6e2f5}html[data-theme="light"] .foot-links a{color:#5b6f92}
-
-/* ===== SEO content sections ===== */
-.seo{margin:0 0 30px}
-.seo h2{font-size:24px;letter-spacing:-.6px;margin:0 0 12px}
-.seo h3{font-size:15px;margin:0 0 8px}
-.seo p,.seo li{color:#c4d6ef;font-size:14px;line-height:1.7}
-.seo>p{max-width:860px;margin:0 0 20px}
-.seo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.seo-grid article{border:1px solid #194a84;border-radius:12px;background:linear-gradient(145deg,#0b254a,#071a35);padding:16px}
-.seo-grid article p{margin:0;font-size:13px}
-.steps,.why ul{margin:0;padding-left:22px;max-width:860px}.steps li,.why li{margin-bottom:8px}
-.steps b,.why b{color:#fff}
-.faq details{border:1px solid #194a84;border-radius:10px;background:#061a36;padding:0;margin-bottom:10px}
-.faq summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";color:#66a9ff;font-size:18px;line-height:1}
-.faq details[open] summary:after{content:"\2212"}
-.faq details p{margin:0;padding:0 16px 16px}
-@media(max-width:950px){.seo-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.seo-grid{grid-template-columns:1fr}.seo h2{font-size:21px}}
-html[data-theme="light"] .seo p,html[data-theme="light"] .seo li{color:#41587d}
-html[data-theme="light"] .seo-grid article,html[data-theme="light"] .faq details{background:#fff;border-color:#cfdcf1}
-html[data-theme="light"] .steps b,html[data-theme="light"] .why b{color:#0d1b33}
-
-/* ===== Careers CTA + expanded footer ===== */
-.join{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #2b5d97;border-radius:16px;padding:28px 30px;margin:0 0 34px;background:radial-gradient(500px 220px at 90% 0%,rgba(124,63,240,.28),transparent 70%),linear-gradient(145deg,#0a2245,#071932)}
-.join-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#7ce0e5;border:1px solid #126a76;border-radius:18px;padding:5px 12px;margin-bottom:10px}
-.join h2{font-size:24px;letter-spacing:-.6px;margin:0 0 8px}
-.join p{margin:0;color:#c4d6ef;font-size:14px;line-height:1.6;max-width:560px}
-.join-actions{display:flex;gap:12px;flex-wrap:wrap}
-.join .primary{display:inline-block}
-.ghost{display:inline-block;border:1px solid #2b5d97;border-radius:9px;color:#d6e6ff;font-weight:700;padding:11px 24px;transition:border-color .2s,background .2s}
-.ghost:hover{border-color:#4b9cff;background:rgba(45,130,255,.12)}
-footer.container{display:block;text-align:left}
-.foot-top{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:30px;padding-bottom:26px}
-.foot-brand p{margin:14px 0 16px;max-width:300px;line-height:1.6;font-size:12px}
-.foot-brand .brand{margin-bottom:12px}
-.social{display:flex;gap:10px;flex-wrap:wrap}
-.social a{width:36px;height:36px;border-radius:50%;border:1px solid #2b5d97;background:rgba(20,60,120,.35);color:#cfe0fb;display:grid;place-items:center;font-size:13px;font-weight:800;transition:transform .2s,border-color .2s,background .2s}
-.social a:hover{transform:translateY(-2px);border-color:#4b9cff;background:rgba(45,130,255,.25)}
-.foot-col h4{margin:0 0 12px;font-size:13px;color:#f2f6ff}
-.foot-col a{display:block;color:#9db7dd;font-size:12px;margin-bottom:9px;transition:color .2s}
-.foot-col a:hover{color:#66a9ff}
-.foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid #12345d;font-size:11px}
-.foot-bottom b{color:#3ee7ff}
-@media(max-width:950px){.foot-top{grid-template-columns:repeat(2,1fr)}.foot-brand{grid-column:1/-1}.join{flex-direction:column;align-items:flex-start}}
-@media(max-width:560px){.foot-top{grid-template-columns:1fr 1fr}.foot-bottom{flex-direction:column;text-align:center;align-items:center}.join{padding:22px 18px}}
-html[data-theme="light"] .join{background:radial-gradient(500px 220px at 90% 0%,rgba(150,110,255,.22),transparent 70%),#fff;border-color:#cfdcf1}
-html[data-theme="light"] .join p{color:#41587d}
-html[data-theme="light"] .ghost{color:#23406b;border-color:#b9cdee}
-html[data-theme="light"] .social a{background:#fff;border-color:#c5d5ee;color:#23406b}
-html[data-theme="light"] .foot-col h4{color:#0d1b33}
-html[data-theme="light"] .foot-col a{color:#5b6f92}
-html[data-theme="light"] .foot-bottom{border-color:#d6e2f5}
-html[data-theme="light"] .foot-bottom b{color:#0a8fb0}
-
-/* ===== Footer redesign ===== */
-footer.container{position:relative;margin:10px auto 36px;padding:44px 40px 26px;border:1px solid #174b88;border-radius:22px;overflow:hidden;
-  background:radial-gradient(520px 260px at 0% 0%,rgba(44,131,255,.20),transparent 70%),radial-gradient(520px 260px at 100% 100%,rgba(163,92,255,.18),transparent 70%),linear-gradient(160deg,rgba(10,33,66,.85),rgba(5,16,36,.92));
-  box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
-footer.container:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#2c83ff,#a35cff,#ff3976,#3ee7ff);opacity:.9}
-.foot-top{gap:36px;padding-bottom:30px}
-.foot-brand .brand{font-size:20px}
-.foot-brand p{color:#a9c1e6;font-size:13px;max-width:320px}
-.social{gap:10px}
-.social a{width:40px;height:40px;color:#cfe0fb;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,255,.28)}
-.social a:hover{transform:translateY(-3px);color:#fff;border-color:transparent}
-.social a:nth-child(1):hover{background:#111;box-shadow:0 8px 20px rgba(255,255,255,.12)}
-.social a:nth-child(2):hover{background:#1877f2;box-shadow:0 8px 20px rgba(24,119,242,.45)}
-.social a:nth-child(3):hover{background:linear-gradient(45deg,#f9a03f,#e1306c,#8a3ab9);box-shadow:0 8px 20px rgba(225,48,108,.4)}
-.social a:nth-child(4):hover{background:#ff0000;box-shadow:0 8px 20px rgba(255,0,0,.4)}
-.social a:nth-child(5):hover{background:#0a66c2;box-shadow:0 8px 20px rgba(10,102,194,.45)}
-.foot-col h4{position:relative;margin:0 0 18px;padding-bottom:10px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#fff}
-.foot-col h4:after{content:"";position:absolute;left:0;bottom:0;width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,#2c83ff,#a35cff)}
-.foot-col a{position:relative;width:fit-content;color:#a9c1e6;font-size:13px;margin-bottom:11px;transition:color .2s,transform .2s}
-.foot-col a:hover{color:#fff;transform:translateX(5px)}
-.foot-links{margin-top:6px;padding-top:22px;border-top:1px solid rgba(120,170,255,.16);gap:10px 12px}
-.foot-links a{font-size:11.5px;padding:5px 12px;border:1px solid rgba(120,170,255,.18);border-radius:20px;background:rgba(255,255,255,.03);transition:color .2s,border-color .2s,background .2s,transform .2s}
-.foot-links a:hover{color:#fff;border-color:#4b9cff;background:rgba(45,130,255,.15);transform:translateY(-2px)}
-.foot-bottom{align-items:center;border-top:1px solid rgba(120,170,255,.16);color:#9db7dd}
-.foot-bottom .heart{font-style:normal;color:#ff3976;display:inline-block;animation:beat 1.6s ease-in-out infinite}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-.to-top{border:1px solid rgba(120,170,255,.3);border-radius:20px;padding:6px 14px;color:#cfe0fb;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
-.to-top:hover{background:linear-gradient(100deg,#2d82ff,#7c3ff0);border-color:transparent;color:#fff;transform:translateY(-2px)}
-@media(max-width:950px){footer.container{padding:34px 24px 22px}}
-@media(max-width:560px){footer.container{padding:30px 18px 20px;border-radius:18px;text-align:left}.foot-top{gap:26px}.foot-bottom{align-items:center}.foot-links{justify-content:flex-start}}
-@media(prefers-reduced-motion:reduce){.foot-bottom .heart{animation:none}}
-html[data-theme="light"] footer.container{background:radial-gradient(520px 260px at 0% 0%,rgba(90,150,255,.18),transparent 70%),radial-gradient(520px 260px at 100% 100%,rgba(170,120,255,.16),transparent 70%),#fff;border-color:#cfdcf1;box-shadow:0 20px 50px rgba(60,80,160,.12)}
-html[data-theme="light"] .foot-brand p,html[data-theme="light"] .foot-col a{color:#5b6f92}
-html[data-theme="light"] .foot-col a:hover{color:#0d1b33}
-html[data-theme="light"] .foot-col h4{color:#0d1b33}
-html[data-theme="light"] .social a{background:#f5f8ff;border-color:#c5d5ee;color:#23406b}
-html[data-theme="light"] .social a:hover{color:#fff}
-html[data-theme="light"] .foot-links,html[data-theme="light"] .foot-bottom{border-color:#d6e2f5}
-html[data-theme="light"] .foot-links a{background:#f5f8ff;border-color:#d3e0f4;color:#5b6f92}
-html[data-theme="light"] .foot-links a:hover{color:#0d1b33;background:#fff;border-color:#4b9cff}
-html[data-theme="light"] .to-top{color:#23406b;border-color:#b9cdee}
-html[data-theme="light"] .to-top:hover{color:#fff}
-
-/* ===== Hero upgrade ===== */
-header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#2c83ff,#a35cff,#3ee7ff,transparent);opacity:.7}
-.kicker{background:rgba(44,131,255,.10);box-shadow:0 0 22px rgba(44,131,255,.12);align-items:center}
-.kicker b{color:#3ee7ff}
-h1 .gradient{background-size:200% auto}@media(min-width:900px){h1 .gradient{animation:gradShift 6s ease-in-out infinite alternate}}
-@keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
-.hero-search{display:flex;align-items:center;gap:10px;max-width:560px;margin-top:26px;padding:7px 7px 7px 16px;border:1px solid #2b5d97;border-radius:14px;background:rgba(7,26,53,.75);box-shadow:0 10px 35px rgba(20,60,160,.18);transition:border-color .2s,box-shadow .2s}
-.hero-search:focus-within{border-color:#4b9cff;box-shadow:0 0 0 3px rgba(75,156,255,.18),0 10px 35px rgba(20,60,160,.25)}
-.hero-search svg{color:#7fa7e0;flex:0 0 auto}
-.hero-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:14px;padding:9px 0}
-.hero-search input::placeholder{color:#7f9bc7}
-.hero-search input::-webkit-search-cancel-button{filter:invert(.8)}
-.hero-search .primary{padding:10px 20px;font-size:13px}
-.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:#9db7dd}
-.quick a{border:1px solid rgba(120,170,255,.25);border-radius:18px;padding:5px 12px;color:#d6e6ff;background:rgba(255,255,255,.03);transition:border-color .2s,background .2s,transform .2s}
-.quick a:hover{border-color:#4b9cff;background:rgba(45,130,255,.15);transform:translateY(-2px)}
-.float-chips{position:absolute;inset:0;pointer-events:none;z-index:7}
-.float-chips span{position:absolute;padding:5px 12px;border-radius:18px;font-size:11px;font-weight:800;letter-spacing:1px;color:#cfe8ff;border:1px solid rgba(62,231,255,.35);background:rgba(6,22,48,.8);box-shadow:0 0 16px rgba(62,231,255,.18);animation:chipFloat 5s ease-in-out infinite}
-@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.no-results{margin:6px 8px 14px;padding:14px;border:1px dashed #2b5d97;border-radius:10px;color:#9db7dd;font-size:13px;text-align:center}
-.no-results[hidden]{display:none}
-@media(max-width:560px){.float-chips{display:none}.hero-search{flex-wrap:wrap}.hero-search .primary{width:100%}}
-@media(prefers-reduced-motion:reduce){h1 .gradient,.float-chips span{animation:none}}
-html[data-theme="light"] .kicker{background:#eaf2ff;box-shadow:none}
-html[data-theme="light"] .kicker b{color:#0a8fb0}
-html[data-theme="light"] .hero-search{background:#fff;border-color:#c5d5ee;box-shadow:0 10px 30px rgba(60,100,200,.12)}
-html[data-theme="light"] .hero-search input{color:#0d1b33}
-html[data-theme="light"] .hero-search input::placeholder{color:#7a8fb2}
-html[data-theme="light"] .hero-search svg{color:#5b7fb5}
-html[data-theme="light"] .quick{color:#5b6f92}
-html[data-theme="light"] .quick a{background:#fff;border-color:#c5d5ee;color:#23406b}
-html[data-theme="light"] .float-chips span{background:#fff;color:#23406b;border-color:#b9cdee;box-shadow:0 6px 16px rgba(60,100,200,.12)}
-html[data-theme="light"] .no-results{color:#5b6f92;border-color:#b9cdee}
-
-/* ===== Data security section ===== */
-.sec-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#287cff,#a35cff);box-shadow:0 6px 16px rgba(60,80,255,.3)}
-.security .seo-grid article a{color:#66a9ff;text-decoration:underline}
-.tips-title{margin:26px 0 10px;font-size:16px}
-.tips{margin:0;padding-left:22px;max-width:860px}.tips li{margin-bottom:6px}
-.tips b{color:#fff}
-html[data-theme="light"] .tips b{color:#0d1b33}
-html[data-theme="light"] .security .seo-grid article a{color:#2c6fe0}
-/* ===== Latest from the blog ===== */
-.blog-strip{margin:0 0 26px}
-.blog-strip[hidden]{display:none}
-.blog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.blog-head h2{font-size:22px;letter-spacing:-.5px;margin:0}
-.blog-head a{color:#66a9ff;font-size:13px;font-weight:600}
-.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.blog-card{display:block;border:1px solid #194a84;border-radius:12px;background:linear-gradient(145deg,#0b254a,#071a35);overflow:hidden;transition:transform .2s,border-color .2s}
-.blog-card:hover{transform:translateY(-3px);border-color:#4b9cff}
-.blog-card img,.blog-card .ph{width:100%;height:auto;aspect-ratio:auto 16/9;object-fit:cover;display:block;background:#0a2142}
-.blog-card .bc{padding:14px}
-.blog-card h3{font-size:15px;line-height:1.35;margin:0 0 6px}
-.blog-card p{margin:0;color:#9db7dd;font-size:12.5px;line-height:1.55}
-@media(max-width:950px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.blog-grid{grid-template-columns:1fr}}
-html[data-theme="light"] .blog-card{background:#fff;border-color:#cfdcf1}
-html[data-theme="light"] .blog-card p{color:#5b6f92}
-html[data-theme="light"] .blog-head a{color:#2c6fe0}
-/* ===== Sliding menu underline ===== */
-header nav{position:relative}
-header nav a.active{border-color:transparent}
-header nav a:hover{color:#fff}
-.nav-ind{position:absolute;bottom:0;left:0;height:2px;width:0;background:#7257ff;border-radius:2px;transition:transform .3s cubic-bezier(.4,0,.2,1),width .3s cubic-bezier(.4,0,.2,1);pointer-events:none}
-html[data-theme="light"] header nav a:hover{color:#0d1b33}
-@media(prefers-reduced-motion:reduce){.nav-ind{transition:none}}
-
-.blog-card.sk{height:330px;animation:skPulse 1.4s ease-in-out infinite}
-@keyframes skPulse{0%,100%{opacity:1}50%{opacity:.55}}
-@media(prefers-reduced-motion:reduce){.blog-card.sk{animation:none}}
-
-/* modern icons v2 */
-.tool-card[data-kind=pdf]{--a:#ff4d6d;--b:#ff8a3d}
-.tool-card[data-kind=document]{--a:#ffc83d;--b:#ff8a1f}
-.tool-card[data-kind=image]{--a:#00d4a4;--b:#00a3e0}
-.tool-card[data-kind=data]{--a:#7bd62f;--b:#14b866}
-.tool-card[data-kind=presentation]{--a:#ff5fa2;--b:#c04dff}
-.tool-card[data-kind=audio]{--a:#9b5cff;--b:#5a5bff}
-.tool-card[data-kind=video]{--a:#2c83ff;--b:#00c2ff}
-.tool-card[data-kind=other]{--a:#14c8d9;--b:#3b7bff}
-.tools-grid .tool-card .tool-icon{flex:0 0 40px;width:40px;height:40px;border-radius:12px;border:0;background:linear-gradient(145deg,var(--a),var(--b))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px color-mix(in srgb,var(--b) 40%,transparent)}
-.tools-grid .tool-card .tool-icon:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
-.tools-grid .tool-card .tool-icon svg{width:22px;height:22px;color:#fff}
-.tools-grid .tool-card:hover .tool-icon{transform:scale(1.08) rotate(-3deg);filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px color-mix(in srgb,var(--b) 55%,transparent)}
-.categories .category .cat-icon{background:linear-gradient(145deg,#2c83ff,#7c3ff0)!important;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(80,90,255,.35)}
-.categories .category .cat-icon:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
-.cat-icon svg{width:21px;height:21px;color:#fff;position:relative;z-index:2}
-.categories .category[data-filter=all] .cat-icon{background:linear-gradient(145deg,#5264ff,#8b5cf6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px #8b5cf655}
-.categories .category[data-filter=image] .cat-icon{background:linear-gradient(145deg,#00d4a4,#00a3e0)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px #00a3e055}
-.categories .category[data-filter=pdf] .cat-icon{background:linear-gradient(145deg,#ff4d6d,#ff8a3d)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px #ff8a3d55}
-.categories .category[data-filter=audio] .cat-icon{background:linear-gradient(145deg,#9b5cff,#5a5bff)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px #5a5bff55}
-.categories .category[data-filter=video] .cat-icon{background:linear-gradient(145deg,#2c83ff,#00c2ff)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px #00c2ff55}
-.categories .category[data-filter=archive] .cat-icon{background:linear-gradient(145deg,#ff8a24,#ffc044)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px #ffc04455}
-.categories .category[data-filter=data] .cat-icon{background:linear-gradient(145deg,#7bd62f,#14b866)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px #14b86655}
-
-</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ConvertKit Lite", "url": "https://www.convertkitlite.site/"}, {"@type": "Organization", "name": "ConvertKit Lite", "url": "https://www.convertkitlite.site/", "logo": "https://www.convertkitlite.site/logo.png"}, {"@type": "WebApplication", "name": "ConvertKit Lite", "url": "https://www.convertkitlite.site/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "Free online file converter with 42 tools: merge, split and compress PDF, PDF to Word, JPG to PNG, HEIC to JPG, MP4 to MP3, remove backgrounds and more. No sign-up needed.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ConvertKit Lite really free to use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All the converters and utilities on ConvertKit Lite are free to use, and you don't need to create an account or register to use them."}}, {"@type": "Question", "name": "Do I need to sign up or install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. ConvertKit Lite runs in your web browser, so there is nothing to download or install and no registration is required. Open a tool, add your file and convert."}}, {"@type": "Question", "name": "Are my files safe on ConvertKit Lite?", "acceptedAnswer": {"@type": "Answer", "text": "We built ConvertKit Lite with data security in mind. The site uses a secure HTTPS connection, you don't need an account, and your files are handled only to complete the conversion you ask for. For highly sensitive documents such as IDs or financial records, use your own judgment about what you upload to any online tool."}}, {"@type": "Question", "name": "Do you need my personal information to convert a file?", "acceptedAnswer": {"@type": "Answer", "text": "No. You don't need to register, create a profile or provide an email address to use the converters and utilities on ConvertKit Lite."}}, {"@type": "Question", "name": "How can I keep my documents safe when using online converters?", "acceptedAnswer": {"@type": "Answer", "text": "Use trusted websites that load over HTTPS (look for the padlock in your browser), avoid uploading highly confidential files on public Wi-Fi, remove passwords or personal details you don't need to share, and delete downloaded results from shared computers when you are done."}}, {"@type": "Question", "name": "Which file formats can I convert?", "acceptedAnswer": {"@type": "Answer", "text": "You can work with PDF, Word (DOCX), Excel (XLSX), PowerPoint (PPTX), RTF and TXT documents, image formats such as JPG, PNG, WebP and HEIC, audio formats such as MP3 and WAV, and video formats such as MOV, MP4 and GIF. See the full tool list above for every supported conversion."}}, {"@type": "Question", "name": "How do I merge, split or compress a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Open the Merge PDF, Split PDF or Compress PDF tool, add your PDF file or files, and follow the on-screen steps. Merge combines several PDFs into one, Split separates a PDF into smaller files, and Compress reduces the file size so it is easier to share or upload."}}, {"@type": "Question", "name": "Can I convert HEIC photos from my iPhone to JPG?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The HEIC to JPG tool converts photos taken on iPhone and iPad into widely supported JPG images that open on almost any device and website."}}, {"@type": "Question", "name": "Does ConvertKit Lite work on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The site is designed to work on phones, tablets and desktop computers, in any modern browser."}}, {"@type": "Question", "name": "What if the tool I need is marked as coming soon?", "acceptedAnswer": {"@type": "Answer", "text": "We keep adding new converters. If you click a tool that is not live yet, you will see a short notice that it is coming soon. Check back later or browse the other tools in the same category."}}]}]}</script>
-<style>@media(max-width:900px){.phase,.features,.seo,.join,footer.container{content-visibility:auto;contain-intrinsic-size:auto 700px}header{backdrop-filter:none}.converter-rings,.converter-particles,.float-chips{display:none}body:after{animation:none}.upload{display:none}}</style><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style id="ck-white">html,body,html[data-theme="light"] body{background:#fff!important}body:before,body:after{display:none!important}</style>
+<style id="ck-simple">
+@font-face{font-family:Inter;font-weight:400 800;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1f2937;font:16px/1.6 Inter,Arial,sans-serif}
+a{color:#1d4ed8;text-decoration:none}
+header{background:#1d4ed8}.bar,main,footer{max-width:1100px;margin:0 auto;padding:0 16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+header a{color:#fff;font-weight:600}.logo{font-size:22px;font-weight:800}.logo small{font-size:12px;font-weight:600;margin-left:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+h1{font-size:26px;margin:28px 0 14px}h2{font-size:19px;margin:30px 0 14px}h3{font-size:16px}
+#q{width:100%;padding:13px 16px;font:inherit;border:1px solid #9ca3af;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid a{border:1px solid #1d4ed8;border-radius:4px;padding:9px 8px;text-align:center}
+.grid a:hover{background:#1d4ed8;color:#fff}
+.blog-head{display:flex;justify-content:space-between;align-items:center}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.blog-card{border:1px solid #d1d5db;border-radius:6px;overflow:hidden;color:#1f2937}
+.blog-card img{width:100%;height:auto;display:block}.bc{padding:0 12px}.bc p{font-size:14px;color:#4b5563}
+details{border-bottom:1px solid #e5e7eb;padding:10px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid #e5e7eb;margin-top:40px;padding-top:20px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.blog-grid{grid-template-columns:1fr}}
+</style>
 </head>
-<body id="top">
-<header><div class="container navbar">
-<a class="brand" href="#"><img alt="ConvertKit Lite logo" src="logo-112.webp" width="56" height="56"/><span class="brand-text"><span class="brand-name">ConvertKit <span class="lite">Lite</span></span><small class="by">by SAG</small></span></a>
-<nav><a class="active" href="#">Home</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="blog/">Blog</a></nav>
-<div class="nav-actions">
-<a class="primary" href="#tools">Get Started</a></div>
-</div></header>
-<main class="container">
-<section class="hero">
-<div class="hero-copy"><span class="kicker" id="toolCountKicker"><b>✦</b> Free · No sign-up · 42 tools</span><h1>All Your File Conversions<br/><span class="gradient">in One Place</span></h1>
-<p>ConvertKit Lite makes it simple to convert your files — images, documents, audio, video and more. Fast, secure and free.</p>
-<div class="checks"><span><i>✓</i>No registration required</span><span><i>✓</i>Secure &amp; private</span><span><i>✓</i>Works on any device</span></div>
-<form class="hero-search" id="heroSearch" role="search" onsubmit="return false">
-<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-<input id="toolSearch" type="search" placeholder="Search 42 tools, e.g. PDF to Word" aria-label="Search tools" autocomplete="off"/>
-<button class="primary" type="submit">Find Tool</button>
-</form>
-<div class="quick"><span>Popular:</span><a href="tools/mergepdf/">Merge PDF</a><a href="tools/compresspdf/">Compress PDF</a><a href="tools/pdftoword/">PDF to Word</a><a href="tools/heictojpg/">HEIC to JPG</a><a href="tools/mp4tomp3/">MP4 to MP3</a></div>
-</div>
-<div aria-label="Conversion preview" class="upload">
-<div class="dropzone">
-<div class="converter-rings"><span></span><span></span><span></span></div>
-<div class="converter-particles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="float-chips" aria-hidden="true"><span style="left:2%;top:14%">PDF</span><span style="left:6%;bottom:12%;animation-delay:.8s">JPG</span><span style="right:3%;top:10%;animation-delay:1.4s">MP3</span><span style="right:5%;bottom:14%;animation-delay:2s">DOCX</span></div><div class="convert-line"></div>
-<div class="converter-stage">
-<div class="format-card source">
-<div class="format-inner">
-<div class="format-icon-wrap">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M14 2v6h6M9 14h6M9 17h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg>
-</div>
-<div class="format-label">SOURCE</div>
-<div class="format-name" id="sourceFormat">MOV</div>
-<div class="format-ready">READY</div>
-<span class="format-tab"></span>
-</div>
-</div>
-<div aria-hidden="true" class="converter-core">
-<div class="core-button"><span>⇄</span></div>
-</div>
-<div class="format-card output" id="outputCard">
-<div class="format-inner">
-<div class="format-icon-wrap">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M14 2v6h6M8 16l3-3 2 2 2-2 2 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg>
-</div>
-<div class="format-label">OUTPUT</div>
-<div class="format-name" id="outputFormat">MP4</div>
-<div class="format-ready">READY</div>
-<span class="format-tab"></span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<body>
+<header><div class="bar"><a class="logo" href="/">ConvertKit Lite<small>by SAG</small></a>
+<nav><a href="#pdf">PDF</a><a href="#image">Image</a><a href="#documents">Documents</a><a href="#media">Audio &amp; Video</a><a href="blog/">Blog</a></nav></div></header>
+<main>
+<h1>Free Online File Converter &amp; PDF Tools</h1>
+<input id="q" type="search" placeholder="Search Tool" aria-label="Search tool">
+<p id="none" hidden>No tools match your search.</p>
+<section class="group" id="popular"><h2>Most Used Tools</h2><div class="grid"><a href="tools/mergepdf/">Merge PDF</a><a href="tools/compresspdf/">Compress PDF</a><a href="tools/pdftoword/">PDF to Word</a><a href="tools/splitpdf/">Split PDF</a><a href="tools/wordtopdf/">Word to PDF</a><a href="tools/jpgtopdf/">JPG to PDF</a><a href="tools/heictojpg/">HEIC to JPG</a><a href="tools/mp4tomp3/">MP4 to MP3</a></div></section>
+<section class="group" id="pdf"><h2>PDF Tools</h2><div class="grid"><a href="tools/pdftoword/">PDF to Word</a><a href="tools/wordtopdf/">Word to PDF</a><a href="tools/pdftoexcel/">PDF to Excel</a><a href="tools/exceltopdf/">Excel to PDF</a><a href="tools/pdftopowerpoint/">PDF to PowerPoint</a><a href="tools/powerpointtopdf/">PowerPoint to PDF</a><a href="tools/mergepdf/">Merge PDF</a><a href="tools/splitpdf/">Split PDF</a><a href="tools/compresspdf/">Compress PDF</a><a href="tools/jpgtopdf/">JPG to PDF</a><a href="tools/pdftojpg/">PDF to JPG</a><a href="tools/editpdf/">Edit or Create PDF</a></div></section>
+<section class="group" id="image"><h2>Image Tools</h2><div class="grid"><a href="tools/jpgtopng/">JPG to PNG</a><a href="tools/pngtojpg/">PNG to JPG</a><a href="tools/jpgtowebp/">JPG to WebP</a><a href="tools/webptojpg/">WebP to JPG</a><a href="tools/heictojpg/">HEIC to JPG</a><a href="tools/imageconverter/">Image Converter</a><a href="tools/imagecompressor/">Image Compressor &amp; Resizer</a><a href="tools/removebg/">Remove Background</a></div></section>
+<section class="group" id="documents"><h2>Documents and Data</h2><div class="grid"><a href="tools/docxtotxt/">DOCX to TXT</a><a href="tools/txttopdf/">TXT to PDF</a><a href="tools/pdftotxt/">PDF to TXT</a><a href="tools/docxtohtml/">DOCX to HTML</a><a href="tools/rtftopdf/">RTF to PDF</a><a href="tools/xlsxtocsv/">XLSX to CSV</a><a href="tools/csvtoxlsx/">CSV to XLSX</a><a href="tools/xlsxtopdf/">XLSX to PDF</a><a href="tools/pptxtopdf/">PPTX to PDF</a><a href="tools/pdftopptx/">PDF to PPTX</a><a href="tools/jsontoexcel/">JSON to Excel</a><a href="tools/imagetoexcel/">Image to Excel</a></div></section>
+<section class="group" id="media"><h2>Audio and Video</h2><div class="grid"><a href="tools/mp4tomp3/">MP4 to MP3</a><a href="tools/mp3towav/">MP3 to WAV</a><a href="tools/movtomp4/">MOV to MP4</a><a href="tools/mp4togif/">MP4 to GIF</a><a href="tools/giftomp4/">GIF to MP4</a></div></section>
+<section class="group" id="other"><h2>Other Tools</h2><div class="grid"><a href="tools/agecalculator/">Age Calculator</a><a href="tools/bmicalculator/">BMI Calculator</a><a href="tools/faceage/">Face Age Estimator</a><a href="tools/zipextractor/">ZIP / RAR Extractor</a><a href="tools/qrcodegenerator/">QR Code Generator</a></div></section>
 <section class="blog-strip" id="blog-latest">
 <div class="blog-head"><h2>Latest from the blog</h2><a href="blog/">View all posts →</a></div>
 <div class="blog-grid" id="blogGrid"><!--POSTS-START--><a class="blog-card" href="blog/how-to-split-pdf-free/"><img src="/blog/BannerImage/how-to-split-pdf-free-card.webp" width="800" height="418" srcset="/blog/BannerImage/how-to-split-pdf-free-card-700.webp 700w, /blog/BannerImage/how-to-split-pdf-free-card.webp 800w" sizes="(max-width:900px) calc(100vw - 26px), 380px" alt="How to Split a PDF Into Pages or Files for Free (2026 Guide)" loading="lazy" decoding="async"><div class="bc"><h3>How to Split a PDF Into Pages or Files for Free (2026 Guide)</h3><p>Split a PDF online for free. Extract pages, separate files or break up long documents in seconds. Simple steps and tips. No software needed.</p></div></a><a class="blog-card" href="blog/pdf-to-word-converter-free/"><img src="/blog/BannerImage/pdf-to-word-converter-free-card.webp" width="800" height="418" srcset="/blog/BannerImage/pdf-to-word-converter-free-card-700.webp 700w, /blog/BannerImage/pdf-to-word-converter-free-card.webp 800w" sizes="(max-width:900px) calc(100vw - 26px), 380px" alt="PDF to Word Converter Free: Convert PDF to Editable Word Online" loading="lazy" decoding="async"><div class="bc"><h3>PDF to Word Converter Free: Convert PDF to Editable Word Online</h3><p>Convert PDF to Word online for free. Get an editable .docx in seconds, plus tips to fix layout issues and scanned PDFs. No software needed.</p></div></a><a class="blog-card" href="blog/how-to-compress-pdf-without-losing-quality/"><img src="/blog/BannerImage/how-to-compress-pdf-without-losing-quality-card.webp" width="800" height="419" srcset="/blog/BannerImage/how-to-compress-pdf-without-losing-quality-card-700.webp 700w, /blog/BannerImage/how-to-compress-pdf-without-losing-quality-card.webp 800w" sizes="(max-width:900px) calc(100vw - 26px), 380px" alt="How to Compress a PDF Without Losing Quality (Free, 2026)" loading="lazy" decoding="async"><div class="bc"><h3>How to Compress a PDF Without Losing Quality (Free, 2026)</h3><p>Compress a PDF online for free without losing quality. Easy steps, email and upload size tips, and fixes for common problems. No software needed.</p></div></a><!--POSTS-END--></div>
-</section>
-<div class="categories" id="tools">
-<button class="category active" data-filter="all"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><b>All Tools</b></button>
-<button class="category" data-filter="image"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></span><b>Image</b></button>
-<button class="category" data-filter="pdf"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><b>PDF &amp; Document</b></button>
-<button class="category" data-filter="audio"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><b>Audio</b></button>
-<button class="category" data-filter="video"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></span><b>Video</b></button>
-<button class="category" data-filter="archive"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span><b>Archive</b></button>
-<button class="category" data-filter="data"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><b>Data</b></button>
-</div>
-<section class="phase">
-<div class="phase-header">
-<div class="phase-title">
-<span class="phase-badge">✦ Popular Tools</span>
-<div><h2>Popular &amp; Essential Free Online Tools <span id="toolCountHeading">— 42 tools</span></h2><p>The most useful file conversion and utility tools in one place.</p></div>
-</div>
-<span class="tool-count" id="toolCountBadge">● 42 tools</span>
-</div>
-<p class="no-results" id="noResults" hidden>No tools match your search. Try another name, like "PDF" or "JPG".</p><div class="tools-grid"><button class="tool-card" data-kind="pdf" onclick="chooseTool('PDF to Word')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">DOC</text></svg></span><span class="tool-text"><strong>PDF to Word</strong><small>Convert PDF to Word</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="pdf" href="tools/wordtopdf/" title="Word to PDF"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PDF</text></svg></span><span class="tool-text"><strong>Word to PDF</strong><small>Convert Word documents to PDF</small></span><span class="arrow">→</span></a><button class="tool-card" data-kind="pdf" onclick="chooseTool('PDF to Excel')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">XLS</text></svg></span><span class="tool-text"><strong>PDF to Excel</strong><small>Convert PDF to Excel</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="pdf" onclick="chooseTool('Excel to PDF')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PDF</text></svg></span><span class="tool-text"><strong>Excel to PDF</strong><small>Convert Excel to PDF</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="pdf" onclick="chooseTool('PDF to PowerPoint')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PPT</text></svg></span><span class="tool-text"><strong>PDF to PowerPoint</strong><small>Convert PDF to PowerPoint</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="pdf" href="tools/powerpointtopdf/" title="PowerPoint to PDF"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PDF</text></svg></span><span class="tool-text"><strong>PowerPoint to PDF</strong><small>Convert PowerPoint to PDF</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="pdf" href="tools/mergepdf/" title="Merge PDF"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v4c0 3 2 4 7 5m7-9v4c0 3-2 4-7 5m0 0v6"/><path d="m9 17 3 3 3-3"/></svg></span><span class="tool-text"><strong>Merge PDF</strong><small>Combine multiple PDF files</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="pdf" href="tools/splitpdf/" title="Split PDF"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5"/><path d="M12 8c0 3-6 3-6 7v6"/><path d="M12 8c0 3 6 3 6 7v6"/></svg></span><span class="tool-text"><strong>Split PDF</strong><small>Split a PDF into separate files</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="pdf" href="tools/compresspdf/" title="Compress PDF"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></span><span class="tool-text"><strong>Compress PDF</strong><small>Reduce PDF file size</small></span><span class="arrow">→</span></a><button class="tool-card" data-kind="pdf" onclick="chooseTool('JPG to PDF')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PDF</text></svg></span><span class="tool-text"><strong>JPG to PDF</strong><small>Convert JPG images to PDF</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="pdf" onclick="chooseTool('PDF to JPG')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">JPG</text></svg></span><span class="tool-text"><strong>PDF to JPG</strong><small>Convert PDF pages to JPG</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="pdf" href="tools/editpdf/" title="Edit or Create PDF"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="tool-text"><strong>Edit or Create PDF</strong><small>Edit or create PDF files</small></span><span class="arrow">→</span></a><button class="tool-card" data-kind="image" onclick="chooseTool('JPG to PNG')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PNG</text></svg></span><span class="tool-text"><strong>JPG to PNG</strong><small>Convert JPG images to PNG</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="image" href="tools/pngtojpg/" title="PNG to JPG"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">JPG</text></svg></span><span class="tool-text"><strong>PNG to JPG</strong><small>Convert PNG images to JPG</small></span><span class="arrow">→</span></a><button class="tool-card" data-kind="image" onclick="chooseTool('JPG to WebP')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="4.6" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">WEBP</text></svg></span><span class="tool-text"><strong>JPG to WebP</strong><small>Convert JPG images to WebP</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="image" onclick="chooseTool('WebP to JPG')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">JPG</text></svg></span><span class="tool-text"><strong>WebP to JPG</strong><small>Convert WebP images to JPG</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="image" onclick="chooseTool('HEIC to JPG')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">JPG</text></svg></span><span class="tool-text"><strong>HEIC to JPG</strong><small>Convert HEIC photos to JPG</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="image" onclick="chooseTool('Image Converter')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></span><span class="tool-text"><strong>Image Converter</strong><small>Convert between image formats</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="image" href="tools/imagecompressor/" title="Image Compressor &amp; Resizer"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9H6m3 0V6m6 3h3m-3 0V6M9 15H6m3 0v3m6-3h3m-3 0v3"/></svg></span><span class="tool-text"><strong>Image Compressor &amp; Resizer</strong><small>Compress and resize images</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="image" href="tools/removebg/" title="Remove Background"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="tool-text"><strong>Remove Background</strong><small>Remove image backgrounds with AI</small></span><span class="arrow">→</span></a><button class="tool-card" data-kind="document" onclick="chooseTool('DOCX to TXT')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">TXT</text></svg></span><span class="tool-text"><strong>DOCX to TXT</strong><small>Convert Word documents to text</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="document" onclick="chooseTool('TXT to PDF')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PDF</text></svg></span><span class="tool-text"><strong>TXT to PDF</strong><small>Convert text files to PDF</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="document" onclick="chooseTool('PDF to TXT')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">TXT</text></svg></span><span class="tool-text"><strong>PDF to TXT</strong><small>Extract PDF text</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="document" onclick="chooseTool('DOCX to HTML')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="4.6" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">HTML</text></svg></span><span class="tool-text"><strong>DOCX to HTML</strong><small>Convert Word documents to HTML</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="document" onclick="chooseTool('RTF to PDF')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PDF</text></svg></span><span class="tool-text"><strong>RTF to PDF</strong><small>Convert RTF documents to PDF</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="data" onclick="chooseTool('XLSX to CSV')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">CSV</text></svg></span><span class="tool-text"><strong>XLSX to CSV</strong><small>Convert Excel to CSV</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="data" href="tools/csvtoxlsx/" title="CSV to XLSX"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="4.6" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">XLSX</text></svg></span><span class="tool-text"><strong>CSV to XLSX</strong><small>Convert CSV to Excel</small></span><span class="arrow">→</span></a><button class="tool-card" data-kind="data" onclick="chooseTool('XLSX to PDF')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PDF</text></svg></span><span class="tool-text"><strong>XLSX to PDF</strong><small>Convert Excel spreadsheets to PDF</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="presentation" onclick="chooseTool('PPTX to PDF')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PDF</text></svg></span><span class="tool-text"><strong>PPTX to PDF</strong><small>Convert presentations to PDF</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="presentation" onclick="chooseTool('PDF to PPTX')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="4.6" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">PPTX</text></svg></span><span class="tool-text"><strong>PDF to PPTX</strong><small>Convert PDF to presentations</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="audio" href="tools/mp4tomp3/" title="MP4 to MP3"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">MP3</text></svg></span><span class="tool-text"><strong>MP4 to MP3</strong><small>Extract audio from MP4</small></span><span class="arrow">→</span></a><button class="tool-card" data-kind="audio" onclick="chooseTool('MP3 to WAV')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">WAV</text></svg></span><span class="tool-text"><strong>MP3 to WAV</strong><small>Convert MP3 audio to WAV</small></span><span class="arrow">→</span></button><button class="tool-card" data-kind="video" onclick="chooseTool('MOV to MP4')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">MP4</text></svg></span><span class="tool-text"><strong>MOV to MP4</strong><small>Convert MOV video to MP4</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="video" href="tools/mp4togif/" title="MP4 to GIF"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">GIF</text></svg></span><span class="tool-text"><strong>MP4 to GIF</strong><small>Convert MP4 video to GIF</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="video" href="tools/giftomp4/" title="GIF to MP4"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">MP4</text></svg></span><span class="tool-text"><strong>GIF to MP4</strong><small>Convert GIF to MP4 video</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="other" href="tools/agecalculator/" title="Age Calculator"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg></span><span class="tool-text"><strong>Age Calculator</strong><small>Find your exact age from birth date</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="other" href="tools/bmicalculator/" title="BMI Calculator"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/><circle cx="12" cy="18" r="1"/></svg></span><span class="tool-text"><strong>BMI Calculator</strong><small>Calculate body mass index</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="other" href="tools/faceage/" title="Face Age Estimator"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2M9 9.5h.01M15 9.5h.01"/></svg></span><span class="tool-text"><strong>Face Age Estimator</strong><small>Estimate apparent age from a face photo</small></span><span class="arrow">→</span></a><button class="tool-card" data-kind="other" onclick="chooseTool('ZIP / RAR Extractor')" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span><span class="tool-text"><strong>ZIP / RAR Extractor</strong><small>Extract ZIP and RAR archives</small></span><span class="arrow">→</span></button><a class="tool-card" data-kind="other" href="tools/qrcodegenerator/" title="QR Code Generator"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zm4 0h2m-6 4h2m2 0h2v2"/></svg></span><span class="tool-text"><strong>QR Code Generator</strong><small>Create QR codes</small></span><span class="arrow">→</span></a><a class="tool-card" data-kind="data" href="tools/jsontoexcel/" title="JSON to Excel"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="m9 8-3 4 3 4M15 8l3 4-3 4M13 6l-2 12"/></svg></span><span class="tool-text"><strong>JSON to Excel</strong><small>Convert JSON data to Excel spreadsheets</small></span><span class="arrow">→</span></a>
-<a class="tool-card" data-kind="data" href="tools/imagetoexcel/" title="Image to Excel"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="12" height="15" rx="2"/><circle cx="7.5" cy="8" r="1.3"/><path d="m4 15 4-4 3 3 2-2"/><path d="M15 8h6v13H9v-3M15 12h6M15 16h6M15 20h6"/></svg></span><span class="tool-text"><strong>Image to Excel</strong><small>Extract tables from images to Excel</small></span><span class="arrow">→</span></a></div>
-</section>
-<section class="features" id="about">
-<div class="feature"><span class="feature-icon">ϟ</span><div><b>Fast Conversion</b><small>Get your files converted in seconds.</small></div></div>
-<div class="feature"><span class="feature-icon">⬟</span><div><b>Secure &amp; Private</b><small>Your files are safe with us.</small></div></div>
-<div class="feature"><span class="feature-icon">▣</span><div><b>Works Everywhere</b><small>Use it on any device, any browser.</small></div></div>
-<div class="feature"><span class="feature-icon">∞</span><div><b>Free to Use</b><small>No hidden fees. No registration needed.</small></div></div>
 </section>
 <section class="seo about" id="about-converter">
 <h2>Free Online File Converter for Every Format</h2>
@@ -527,163 +113,20 @@ html[data-theme="light"] header nav a:hover{color:#0d1b33}
 </ul>
 </section>
 <section class="seo faq" id="faq"><h2>Frequently Asked Questions</h2><details><summary>Is ConvertKit Lite really free to use?</summary><p>Yes. All the converters and utilities on ConvertKit Lite are free to use, and you don't need to create an account or register to use them.</p></details><details><summary>Do I need to sign up or install anything?</summary><p>No. ConvertKit Lite runs in your web browser, so there is nothing to download or install and no registration is required. Open a tool, add your file and convert.</p></details><details><summary>Are my files safe on ConvertKit Lite?</summary><p>We built ConvertKit Lite with data security in mind. The site uses a secure HTTPS connection, you don't need an account, and your files are handled only to complete the conversion you ask for. For highly sensitive documents such as IDs or financial records, use your own judgment about what you upload to any online tool.</p></details><details><summary>Do you need my personal information to convert a file?</summary><p>No. You don't need to register, create a profile or provide an email address to use the converters and utilities on ConvertKit Lite.</p></details><details><summary>How can I keep my documents safe when using online converters?</summary><p>Use trusted websites that load over HTTPS (look for the padlock in your browser), avoid uploading highly confidential files on public Wi-Fi, remove passwords or personal details you don't need to share, and delete downloaded results from shared computers when you are done.</p></details><details><summary>Which file formats can I convert?</summary><p>You can work with PDF, Word (DOCX), Excel (XLSX), PowerPoint (PPTX), RTF and TXT documents, image formats such as JPG, PNG, WebP and HEIC, audio formats such as MP3 and WAV, and video formats such as MOV, MP4 and GIF. See the full tool list above for every supported conversion.</p></details><details><summary>How do I merge, split or compress a PDF?</summary><p>Open the Merge PDF, Split PDF or Compress PDF tool, add your PDF file or files, and follow the on-screen steps. Merge combines several PDFs into one, Split separates a PDF into smaller files, and Compress reduces the file size so it is easier to share or upload.</p></details><details><summary>Can I convert HEIC photos from my iPhone to JPG?</summary><p>Yes. The HEIC to JPG tool converts photos taken on iPhone and iPad into widely supported JPG images that open on almost any device and website.</p></details><details><summary>Does ConvertKit Lite work on my phone?</summary><p>Yes. The site is designed to work on phones, tablets and desktop computers, in any modern browser.</p></details><details><summary>What if the tool I need is marked as coming soon?</summary><p>We keep adding new converters. If you click a tool that is not live yet, you will see a short notice that it is coming soon. Check back later or browse the other tools in the same category.</p></details></section>
-<section class="join" id="careers">
-<div class="join-text"><span class="join-badge">We're growing</span><h2>Build free tools with ConvertKit Lite</h2><p>Love simple, fast web tools? Join our team, or tell us which converter you want to see next.</p></div>
-<div class="join-actions"><a class="primary" href="careers/">View Careers</a><a class="ghost" href="contact/">Request a Tool</a></div>
-</section>
 </main>
-<footer class="container" id="footer">
-<div class="foot-top">
-<div class="foot-brand"><div class="brand"><img alt="ConvertKit Lite logo" src="logo-112.webp" width="56" height="56"/><span class="brand-text"><span class="brand-name">ConvertKit <span class="lite">Lite</span></span><small class="by">by SAG</small></span></div><p>Free online file converter and tools. Convert PDF, images, audio and video in your browser, with no sign-up.</p></div>
-<div class="foot-col"><h4>Company</h4><a href="about/">About Us</a><a href="careers/">Careers</a><a href="contact/">Contact Us</a><a href="blog/">Blog</a></div>
-<div class="foot-col"><h4>Support</h4><a href="#faq">FAQ</a><a href="contact/">Request a Tool</a><a href="contact/">Report a Problem</a><a href="sitemap.xml">Sitemap</a></div>
-<div class="foot-col"><h4>Legal</h4><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Service</a><a href="cookies/">Cookie Policy</a><a href="disclaimer/">Disclaimer</a><a href="#data-security">Data Security</a></div>
-<div class="foot-col"><h4>Popular Tools</h4><a href="tools/mergepdf/">Merge PDF</a><a href="tools/compresspdf/">Compress PDF</a><a href="tools/pdftoword/">PDF to Word</a><a href="tools/heictojpg/">HEIC to JPG</a><a href="tools/mp4tomp3/">MP4 to MP3</a></div>
-</div>
-<div class="foot-links" aria-label="All tools"><a href="tools/jsontoexcel/">JSON to Excel</a><a href="tools/imagetoexcel/">Image to Excel</a><a href="tools/pdftoword/">PDF to Word</a><a href="tools/wordtopdf/">Word to PDF</a><a href="tools/pdftoexcel/">PDF to Excel</a><a href="tools/exceltopdf/">Excel to PDF</a><a href="tools/pdftopowerpoint/">PDF to PowerPoint</a><a href="tools/powerpointtopdf/">PowerPoint to PDF</a><a href="tools/mergepdf/">Merge PDF</a><a href="tools/splitpdf/">Split PDF</a><a href="tools/compresspdf/">Compress PDF</a><a href="tools/jpgtopdf/">JPG to PDF</a><a href="tools/pdftojpg/">PDF to JPG</a><a href="tools/editpdf/">Edit or Create PDF</a><a href="tools/jpgtopng/">JPG to PNG</a><a href="tools/pngtojpg/">PNG to JPG</a><a href="tools/jpgtowebp/">JPG to WebP</a><a href="tools/webptojpg/">WebP to JPG</a><a href="tools/heictojpg/">HEIC to JPG</a><a href="tools/imageconverter/">Image Converter</a><a href="tools/imagecompressor/">Image Compressor &amp; Resizer</a><a href="tools/removebg/">Remove Background</a><a href="tools/docxtotxt/">DOCX to TXT</a><a href="tools/txttopdf/">TXT to PDF</a><a href="tools/pdftotxt/">PDF to TXT</a><a href="tools/docxtohtml/">DOCX to HTML</a><a href="tools/rtftopdf/">RTF to PDF</a><a href="tools/xlsxtocsv/">XLSX to CSV</a><a href="tools/csvtoxlsx/">CSV to XLSX</a><a href="tools/xlsxtopdf/">XLSX to PDF</a><a href="tools/pptxtopdf/">PPTX to PDF</a><a href="tools/pdftopptx/">PDF to PPTX</a><a href="tools/mp4tomp3/">MP4 to MP3</a><a href="tools/mp3towav/">MP3 to WAV</a><a href="tools/movtomp4/">MOV to MP4</a><a href="tools/mp4togif/">MP4 to GIF</a><a href="tools/giftomp4/">GIF to MP4</a><a href="tools/agecalculator/">Age Calculator</a><a href="tools/bmicalculator/">BMI Calculator</a><a href="tools/faceage/">Face Age Estimator</a><a href="tools/zipextractor/">ZIP / RAR Extractor</a><a href="tools/qrcodegenerator/">QR Code Generator</a><a href="tools/compress-pdf-to-100kb/">Compress PDF to 100KB</a><a href="tools/compress-pdf-to-200kb/">Compress PDF to 200KB</a><a href="tools/compress-pdf-to-500kb/">Compress PDF to 500KB</a><a href="tools/compress-pdf-to-1mb/">Compress PDF to 1MB</a><a href="tools/merge-pdf-without-watermark/">Merge PDF Without Watermark</a><a href="tools/heic-to-jpg-windows/">HEIC to JPG on Windows</a><a href="tools/mp4-to-mp3-320kbps/">MP4 to MP3 320kbps</a></div>
-<div class="foot-bottom"><span>© 2026 ConvertKit Lite. All rights reserved.</span><span class="made">Made with <i class="heart">♥</i> by <b>SAG</b></span><a class="to-top" href="#top" aria-label="Back to top">↑ Top</a></div>
-<p><a href="/tools/">All Tools</a></p>
-</footer>
-<div class="toast" id="toast"></div>
+<footer><a href="about/">About</a><a href="contact/">Contact</a><a href="careers/">Careers</a><a href="privacy/">Privacy Policy</a><a href="terms/">Terms</a><a href="cookies/">Cookies</a><a href="disclaimer/">Disclaimer</a><a href="/tools/">All Tools</a></footer>
 <script>
-const sourceFormat=document.getElementById('sourceFormat');
-const outputFormat=document.getElementById('outputFormat');
-const conversionPairs=[
-  ['MOV','MP4'],['JPG','PDF'],['PNG','WEBP'],['PDF','JPG'],
-  ['DOCX','PDF'],['MP4','MP3'],['M4A','MP3'],['XLSX','CSV']
-];
-let pairIndex=0;
-let pairTimer;
-function setConversionPair(pair){
-  sourceFormat.textContent=pair[0];
-  outputFormat.textContent=pair[1];
-}
-function startPairAnimation(){
-  clearInterval(pairTimer);
-  pairTimer=setInterval(()=>{
-    pairIndex=(pairIndex+1)%conversionPairs.length;
-    const source=document.querySelector('.format-card.source');
-    const output=document.getElementById('outputCard');
-    source.style.transform='translateX(-5px) scale(.98)';
-    output.style.transform='translateX(5px) scale(.98)';
-    setTimeout(()=>{
-      setConversionPair(conversionPairs[pairIndex]);
-      source.style.transform='';
-      output.style.transform='';
-    },180);
-  },3200);
-}
-setConversionPair(conversionPairs[0]);
-startPairAnimation();
-
-
-let currentFilter='all';
-const searchInput=document.getElementById('toolSearch');
-function applyFilters(){
-  const q=(searchInput.value||'').trim().toLowerCase();
-  let shown=0;
-  document.querySelectorAll('.tool-card').forEach(card=>{
-    const okCat=currentFilter==='all'||card.dataset.kind===currentFilter;
-    const okQ=!q||card.textContent.toLowerCase().includes(q);
-    const ok=okCat&&okQ;
-    card.style.display=ok?'flex':'none';
-    if(ok)shown++;
+const q = document.getElementById('q');
+q.addEventListener('input', () => {
+  const v = q.value.trim().toLowerCase();
+  let found = 0;
+  document.querySelectorAll('.group').forEach(g => {
+    let n = 0;
+    g.querySelectorAll('.grid a').forEach(a => { a.hidden = !a.textContent.toLowerCase().includes(v); if (!a.hidden) n++; });
+    g.hidden = !n; found += n;
   });
-  document.getElementById('noResults').hidden=shown>0;
-}
-document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  currentFilter=btn.dataset.filter;
-  applyFilters();
-}));
-searchInput.addEventListener('input',applyFilters);
-document.getElementById('heroSearch').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(searchInput.value.trim()){
-    currentFilter='all';
-    document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));
-    applyFilters();
-  }
-  document.getElementById('tools').scrollIntoView({behavior:'smooth'});
+  document.getElementById('none').hidden = !!found;
 });
-
-// CONNECTED TOOLS (these exist in /tools/)
-const toolRoutes = {
-  "Word to PDF": "tools/wordtopdf/",
-  "Compress PDF": "tools/compresspdf/",
-  "Edit or Create PDF": "tools/editpdf/",
-  "Merge PDF": "tools/mergepdf/",
-  "Split PDF": "tools/splitpdf/",
-  "MP4 to GIF": "tools/mp4togif/",
-  "GIF to MP4": "tools/giftomp4/",
-  "MP4 to MP3": "tools/mp4tomp3/",
-  "PNG to JPG": "tools/pngtojpg/",
-  "Remove Background": "tools/removebg/",
-  "Image Compressor & Resizer": "tools/imagecompressor/",
-  "Age Calculator": "tools/agecalculator/",
-  "BMI Calculator": "tools/bmicalculator/",
-  "Face Age Estimator": "tools/faceage/",
-  "QR Code Generator": "tools/qrcodegenerator/",
-
-  // New tools
-  "JPG to PDF": "tools/jpgtopdf/",
-  "RTF to PDF": "tools/rtftopdf/",
-  "DOCX to HTML": "tools/docxtohtml/",
-  "Excel to PDF": "tools/exceltopdf/",
-  "XLSX to PDF": "tools/xlsxtopdf/",
-  "PDF to PowerPoint": "tools/pdftopowerpoint/",
-  "PowerPoint to PDF": "tools/pptxtopdf/",
-  "PPTX to PDF": "tools/pptxtopdf/",
-  "PDF to PPTX": "tools/pdftopptx/",
-  "JPG to WebP": "tools/jpgtowebp/",
-
-  // Newly added
-  "PDF to Word": "tools/pdftoword/",
-  "XLSX to CSV": "tools/xlsxtocsv/",
-  "TXT to PDF": "tools/txttopdf/",
-  "WebP to JPG": "tools/webptojpg/",
-  "PDF to JPG": "tools/pdftojpg/",
-  "MP3 to WAV": "tools/mp3towav/",
-  "HEIC to JPG": "tools/heictojpg/",
-  "DOCX to TXT": "tools/docxtotxt/",
-
-  // Newest additions
-  "Image Converter": "tools/imageconverter/",
-  "JPG to PNG": "tools/jpgtopng/",
-  "PDF to Excel": "tools/pdftoexcel/",
-  "MOV to MP4": "tools/movtomp4/",
-  "ZIP / RAR Extractor": "tools/zipextractor/",
-  "PDF to TXT": "tools/pdftotxt/"
-};
-
-function chooseTool(name) {
-  const route = toolRoutes[name];
-  if (route) {
-    window.location.href = route;
-    return;
-  }
-  showToast(name + " is coming soon.");
-}
-
-
-// Logo loader: use the real logo file only (tries a few paths, never a placeholder)
-(function(){
-  const sources=["logo.png","/logo.png","https://www.convertkitlite.site/logo.png"];
-  document.querySelectorAll('.brand img').forEach(img=>{
-    let i=0;
-    const next=()=>{i++;if(i<sources.length){img.src=sources[i]}else{img.style.display='none'}};
-    img.addEventListener('error',next);
-    if(img.complete&&img.naturalWidth===0)next();
-  });
-})();
-
-function showToast(message){
-  const t=document.getElementById('toast');
-  t.textContent=message;
-  t.style.display='block';
-  setTimeout(()=>t.style.display='none',2600);
-}
 </script>
 <script type="module">
 const $ = id => document.getElementById(id);
@@ -729,106 +172,7 @@ try {
   if (!localStorage.getItem(KEY)) $("blog-latest").hidden = true;
 }
 </script>
-
-<script>
-(function(){
-  const nav=document.querySelector('header nav');
-  if(!nav)return;
-  const links=[...nav.querySelectorAll('a')];
-  const ind=document.createElement('span');
-  ind.className='nav-ind';
-  nav.appendChild(ind);
-  let active=nav.querySelector('a.active')||links[0];
- 
-  function moveTo(a){
-    if(!a)return;
-    const w=a.offsetWidth,x=a.offsetLeft;
-    ind.style.width=w+"px";
-    ind.style.transform="translateX("+x+"px)";
-  }
-  function setActive(a){
-    links.forEach(l=>l.classList.toggle('active',l===a));
-    active=a;
-    moveTo(a);
-  }
-  function place(){
-    const w=active.offsetWidth,x=active.offsetLeft;
-    ind.style.transition="none";
-    ind.style.width=w+"px";
-    ind.style.transform="translateX("+x+"px)";
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{ind.style.transition="";}));
-  }
- 
-  links.forEach(a=>{
-    a.addEventListener('mouseenter',()=>moveTo(a));
-    a.addEventListener('focus',()=>moveTo(a));
-    a.addEventListener('blur',()=>moveTo(active));
-    a.addEventListener('click',()=>setActive(a));
-  });
-  nav.addEventListener('mouseleave',()=>moveTo(active));
-  window.addEventListener('resize',()=>moveTo(active));
-  window.addEventListener('load',place);
-  requestAnimationFrame(()=>requestAnimationFrame(place));
-})();
-</script>
 <script src="/lazy-presence.js" defer></script>
 <script src="/lazy-track.js" defer></script>
-<!-- Tools - below result -->
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6998786237970751" data-ad-slot="2657803488" data-ad-format="auto" data-full-width-responsive="true"></ins>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-
-<script>
-/* Keep the advertised tool count synchronized with the actual homepage tool cards. */
-(function syncHomepageToolCount(){
-  const count = document.querySelectorAll('.tools-grid .tool-card').length;
-  const countText = count + (count === 1 ? ' tool' : ' tools');
-
-  const kicker = document.getElementById('toolCountKicker');
-  if (kicker) {
-    const label = kicker.lastChild;
-    if (label && label.nodeType === Node.TEXT_NODE) {
-      label.textContent = ' Free · No sign-up · ' + countText;
-    } else {
-      kicker.appendChild(document.createTextNode(' Free · No sign-up · ' + countText));
-    }
-  }
-
-  const heading = document.getElementById('toolCountHeading');
-  if (heading) heading.textContent = '— ' + countText;
-
-  const badge = document.getElementById('toolCountBadge');
-  if (badge) badge.textContent = '● ' + countText;
-
-  const search = document.getElementById('toolSearch');
-  if (search) search.placeholder = 'Search ' + countText + ', e.g. PDF to Word';
-
-  const seoCount = document.querySelector('.seo.why li:nth-child(2)');
-  if (seoCount) {
-    seoCount.innerHTML = '<b>Many tools in one place:</b> ' + count +
-      ' converters and utilities, so you don’t need a different site for each format.';
-  }
-
-  ['description', 'og:description', 'twitter:description'].forEach(function(key) {
-    const meta = document.querySelector('meta[name="' + key + '"], meta[property="' + key + '"]');
-    if (meta && meta.content) meta.content = meta.content.replace(/\b\d+\s+tools?\b/i, countText);
-  });
-
-  const structuredData = document.querySelector('script[type="application/ld+json"]');
-  if (structuredData) {
-    try {
-      const data = JSON.parse(structuredData.textContent);
-      (data['@graph'] || []).forEach(function(item) {
-        if (item['@type'] === 'WebApplication' && item.description) {
-          item.description = item.description.replace(/\b\d+\s+tools?\b/i, countText);
-        }
-      });
-      structuredData.textContent = JSON.stringify(data);
-    } catch (error) {
-      /* Leave the original structured data intact if parsing fails. */
-    }
-  }
-})();
-</script>
-
 </body>
 </html>
