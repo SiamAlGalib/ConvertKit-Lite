@@ -2,3 +2,6 @@
 today-urls.txt
 urls.txt
 pasted-*.txt
+make_*.py
+check.sh
+deploy.sh
