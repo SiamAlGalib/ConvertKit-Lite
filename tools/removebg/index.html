@@ -369,13 +369,21 @@ async function fetchModel(url,cb){
   try{if(cache)await cache.put(url,new Response(out,{headers:{'content-type':'application/octet-stream'}}))}catch(e){}
   return out;
 }
+let wk=null,seq=0;
+const waiting=new Map();
+function ask(msg,transfer){
+  if(wk===null){
+    wk=new Worker('/bg-worker.js');
+    wk.onmessage=e=>{const p=waiting.get(e.data.id);if(p===undefined)return;waiting.delete(e.data.id);e.data.error?p.rej(new Error(e.data.error)):p.res(e.data.data)};
+    wk.onerror=e=>{waiting.forEach(p=>p.rej(new Error(e.message||'AI worker failed')));waiting.clear();wk.terminate();wk=null;sess=null};
+  }
+  return new Promise((res,rej)=>{const id=++seq;waiting.set(id,{res,rej});wk.postMessage({...msg,id},transfer||[])});
+}
 async function getSession(cb){
   if(sess)return sess;
-  await loadScript(ORT+'ort.min.js');
-  ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=1;
   const errs=[];
   for(const u of ENG.urls){
-    try{const buf=await fetchModel(u,cb);sess=await ort.InferenceSession.create(buf,{executionProviders:['wasm']});return sess}
+    try{const buf=await fetchModel(u,cb);await ask({type:'load',buf},[buf.buffer]);sess=true;return sess}
     catch(e){errs.push((e&&e.message)||String(e))}
   }
   throw new Error(errs.join(' | '));
@@ -386,9 +394,7 @@ async function infer(s,img,S,onRun){
   const d=x.getImageData(0,0,S,S).data,f=new Float32Array(3*S*S),N=S*S;
   for(let i=0;i<N;i++){f[i]=(d[i*4]/255-ENG.mean)/ENG.std;f[N+i]=(d[i*4+1]/255-ENG.mean)/ENG.std;f[2*N+i]=(d[i*4+2]/255-ENG.mean)/ENG.std}
   onRun&&onRun();
-  await new Promise(r=>setTimeout(r,30));
-  const out=await s.run({[s.inputNames[0]]:new ort.Tensor('float32',f,[1,3,S,S])});
-  return out[s.outputNames[0]].data;
+  return ask({type:'run',data:f,S},[f.buffer]);
 }
 async function aiRemove(img,cb,onRun,size){
   const s=await getSession(cb);
