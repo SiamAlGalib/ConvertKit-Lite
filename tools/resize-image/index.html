@@ -313,14 +313,6 @@ html body header.ck-open .ck-m-search input{width:100%!important;box-sizing:bord
 <p>Platforms can change their recommendations. For passport, visa or job application photos, follow the size written in the official instructions.</p>
 <h2>Which format should you choose?</h2>
 <ul><li><strong>JPG</strong> suits photographs and is accepted almost everywhere. Transparent areas turn white.</li><li><strong>PNG</strong> suits logos, screenshots and images that need transparency. The quality slider does not affect it.</li><li><strong>WebP</strong> often gives smaller files for websites, though some older software cannot open it.</li></ul>
-<h2>Frequently asked questions</h2>
-<h3>Are my photos uploaded to a server?</h3><p>No. Your browser resizes the images on your own device.</p>
-<h3>Does resizing reduce image quality?</h3><p>Making an image smaller usually keeps it looking clear. Making it much larger can make it blurry, because resizing cannot add detail that was never there.</p>
-<h3>Can I make an image exactly 100 KB?</h3><p>This tool changes width and height, not to an exact file size. Use <a href="/tools/compress-image-to-100kb/">Compress Image to 100KB</a> for that.</p>
-<h3>Can I resize many images at once?</h3><p>Yes. Choose several files and they download as a ZIP. Very large batches can be slow on phones.</p>
-<h3>Is there a size limit?</h3><p>The new image can be up to 10,000 pixels on a side and 40 million pixels in total.</p>
-<h3>Can I resize HEIC photos from an iPhone?</h3><p>Convert them first with <a href="/tools/heictojpg/">HEIC to JPG</a>, then resize the JPG here.</p>
-<h3>Is photo information kept?</h3><p>No. The resized copy does not keep details such as camera model or location. Your original file is not changed.</p>
 <h2>Related tools</h2><p><a href="/tools/imagecompressor/">Image Compressor</a> · <a href="/tools/imageconverter/">Image Converter</a> · <a href="/tools/removebg/">Remove Background</a> · <a href="/tools/jpgtowebp/">JPG to WebP</a></p></section>
 <style id="rz-match">
 html body main .rz-drop{justify-content:center;min-height:246px;box-sizing:border-box;gap:0;padding:28px 16px;border-radius:16px;text-align:center}
@@ -329,6 +321,28 @@ html body main .rz-drop strong{font-size:20px;font-weight:800;line-height:1.4}
 html body main .rz-sub{font-size:14px;color:#6b7280;margin:6px 0 16px}
 html body main .rz-btn{background:#7c3aed;color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:9px 26px}
 </style>
+<style id="ck-faq-add">
+#faq{width:min(1060px,calc(100% - 32px));margin:40px auto 50px;text-align:left}
+#faq h2{font-size:25px;margin:0 0 8px;color:#0b1732}
+#faq h2 span{color:#7c3aed}
+#faq details{border:1px solid #bed4ef;border-radius:12px;background:#edf4fd;margin:0 0 10px;padding:0 16px}
+#faq summary{cursor:pointer;font-weight:600;font-size:14px;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;color:#0b1732}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";color:#205595;font-size:18px;line-height:1}
+#faq details[open] summary::after{content:"\2013"}
+#faq details p{padding-bottom:15px;margin:0}
+</style>
+<section class="narrow faq" id="faq">
+  <h2 class="section-title">Frequently asked <span>questions</span></h2>
+  <p class="section-intro">Quick answers about the ConvertKit Lite Resize Image tool.</p>
+  <details><summary>Are my photos uploaded to a server?</summary><p>No. Your browser resizes the images on your own device.</p></details>
+  <details><summary>Does resizing reduce image quality?</summary><p>Making an image smaller usually keeps it looking clear. Making it much larger can make it blurry, because resizing cannot add detail that was never there.</p></details>
+  <details><summary>Can I make an image exactly 100 KB?</summary><p>This tool changes width and height, not to an exact file size. Use <a href="/tools/compress-image-to-100kb/">Compress Image to 100KB</a> for that.</p></details>
+  <details><summary>Can I resize many images at once?</summary><p>Yes. Choose several files and they download as a ZIP. Very large batches can be slow on phones.</p></details>
+  <details><summary>Is there a size limit?</summary><p>The new image can be up to 10,000 pixels on a side and 40 million pixels in total.</p></details>
+  <details><summary>Can I resize HEIC photos from an iPhone?</summary><p>Convert them first with <a href="/tools/heictojpg/">HEIC to JPG</a>, then resize the JPG here.</p></details>
+  <details><summary>Is photo information kept?</summary><p>No. The resized copy does not keep details such as camera model or location. Your original file is not changed.</p></details>
+</section>
 </main>
 <style>
 .rz-drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed #111;border-radius:14px;padding:36px 16px;cursor:pointer;background:#fff}
